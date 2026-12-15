@@ -1,180 +1,540 @@
 {
  "vod": "2958565438",
- "note": "Zusammengefasst aus 60-s-Ausschnitten alle 10 Minuten; Zeiten ±5 Min.",
+ "note": "Aus Mitschnitten (alle 5–10 Min.) zusammengefasst, Zeiten ±5 Min.",
  "missions": [
   {
-   "from": 6900,
-   "text": "Charakter erstellen und auf den Server kommen"
+   "text": "Charakter erstellen und auf den Server",
+   "goal": "Alle auf denselben Server bringen",
+   "detail": "Jeder baut seine Figur im Editor. Danach treffen sich alle auf dem gemeinsamen Server der Villa-LAN.",
+   "part": "Tag 1",
+   "from": 6900
   },
   {
-   "from": 7800,
-   "text": "Startpunkt auf der Karte aussuchen"
+   "text": "Startpunkt auf der Karte wählen",
+   "goal": "Einen guten Spawn finden",
+   "detail": "Rot markierte Startgebiete sind schwer. Sie entscheiden sich für einen Platz an einem See.",
+   "part": "Tag 1",
+   "from": 7800
   },
   {
-   "from": 8400,
-   "text": "Grafik einstellen, erste Schritte auf der Insel"
+   "text": "Grafik einstellen, erste Schritte",
+   "goal": "Erst mal überhaupt was sehen",
+   "detail": "Über die Konsole wird „Gamma“ hochgedreht, damit die Nacht nicht stockdunkel ist.",
+   "part": "Tag 1",
+   "from": 8400
   },
   {
-   "from": 9000,
-   "text": "Stamm gründen, erste Basis am See"
+   "text": "Stamm gründen, erste Basis am See",
+   "goal": "Zusammen eine Basis aufbauen",
+   "detail": "Ein „Stamm“ (Tribe) ist die Gruppe im Spiel: alle sehen sich auf der Karte und teilen die Basis.",
+   "part": "Tag 1",
+   "from": 9000
   },
   {
-   "from": 9600,
-   "text": "Ein Spino zerstört die Basis – alles weg, Neustart"
+   "text": "Ein Spino zerstört die Basis",
+   "goal": "Überleben – alles ist weg",
+   "detail": "Jemand lockt aus Versehen einen Spinosaurus in die Basis. Der Raubsaurier zerlegt alles, sie fangen bei null an.",
+   "part": "Tag 1",
+   "from": 9600
   },
   {
-   "from": 10200,
-   "text": "Plan: Essen, Lager und Metall finden"
+   "text": "Plan: Essen, Lager und Metall",
+   "goal": "Grundversorgung sichern",
+   "detail": "Zuerst Beeren und Fleisch fürs Überleben, dann Metall für bessere Werkzeuge und ein sicheres Lager.",
+   "part": "Tag 1",
+   "from": 10200
   },
   {
-   "from": 10800,
-   "text": "Rohstoffe sammeln, erster Stegosaurus"
+   "text": "Rohstoffe sammeln, erster Stegosaurus",
+   "goal": "Holz, Stein, Fasern farmen",
+   "detail": "Der Stegosaurus ist ein Pflanzenfresser, gefährlich nur, wenn man ihn angreift.",
+   "part": "Tag 1",
+   "from": 10800
   },
   {
-   "from": 11400,
-   "text": "Raptor tötet Trymacs, Basis bekommt Licht"
+   "text": "Raptor tötet Trymacs",
+   "goal": "Leiche und Sachen zurückholen",
+   "detail": "Raptoren jagen im Rudel. Wer stirbt, lässt seinen Rucksack bei der Leiche liegen und muss ihn holen.",
+   "part": "Tag 1",
+   "from": 11400
   },
   {
-   "from": 12000,
-   "text": "Neue Liste: Bolas für Raptoren, Basis aus Holz ausbauen"
+   "text": "Neue Liste: Bolas und Holzbasis",
+   "goal": "Raptoren fangen, Basis ausbauen",
+   "detail": "Mit einer Bola (Wurfseil) fesselt man Tiere kurz. Bauen gibt viel Erfahrung, also wird die Basis aus Holz ausgebaut.",
+   "part": "Tag 1",
+   "from": 12000
   },
   {
-   "from": 12600,
-   "text": "Rohstoffe farmen – das Bett geht kaputt"
+   "text": "Rohstoffe farmen, Bett kaputt",
+   "goal": "Neues Bett bauen",
+   "detail": "Das Bett ist der Wiederbelebungs-Punkt. Ohne Bett spawnt man irgendwo zufällig.",
+   "part": "Tag 1",
+   "from": 12600
   },
   {
-   "from": 13200,
-   "text": "Leder und Stroh sammeln, Leichen einsammeln"
+   "text": "Leder und Stroh sammeln",
+   "goal": "Material für Betten und Rüstung",
+   "detail": "Leder bekommt man von erlegten Tieren, Stroh aus Büschen.",
+   "part": "Tag 1",
+   "from": 13200
   },
   {
-   "from": 13800,
-   "text": "Jagd mit Bogen – ein Rudel überrennt sie"
+   "text": "Jagd mit Bogen – ein Rudel überrennt sie",
+   "goal": "Tiere für Leder erlegen",
+   "detail": "Der Plan geht schief: ein ganzes Rudel greift an.",
+   "part": "Tag 1",
+   "from": 13800
   },
   {
-   "from": 14400,
-   "text": "Mikro-Chaos, Loot zurückholen"
+   "text": "Mikro-Chaos, Loot zurückholen",
+   "goal": "Sachen von den Leichen holen",
+   "part": "Tag 1",
+   "from": 14400
   },
   {
-   "from": 15000,
-   "text": "Streit ums Stroh, Basis weiterbauen"
+   "text": "Streit ums Stroh, Basis weiterbauen",
+   "goal": "Basis fertig bekommen",
+   "detail": "Running Gag: In anderthalb Stunden hat keiner 20 Stroh organisiert.",
+   "part": "Tag 1",
+   "from": 15000
   },
   {
-   "from": 15600,
-   "text": "Zweite Basis an einem schönen Spot"
+   "text": "Zweite Basis an schönem Spot",
+   "goal": "Besseren Platz finden",
+   "part": "Tag 1",
+   "from": 15600
   },
   {
-   "from": 16200,
-   "text": "Tod durch einen Riesen-Dino, Ausrüstung verloren"
+   "text": "Riesen-Dino tötet Trymacs",
+   "goal": "Ausrüstung wiederholen",
+   "part": "Tag 1",
+   "from": 16200
   },
   {
-   "from": 16800,
-   "text": "Betten bauen, am Meer Leder jagen"
+   "text": "Betten bauen, am Meer Leder jagen",
+   "goal": "Wiederbelebungs-Punkte sichern",
+   "part": "Tag 1",
+   "from": 16800
   },
   {
-   "from": 17400,
-   "text": "Sonnenuntergang am Wasser, Nebel-Einstellungen"
+   "text": "Sonnenuntergang am Wasser",
+   "goal": "Kurz durchatmen",
+   "detail": "Sie stellen den Nebel aus und genießen die Grafik.",
+   "part": "Tag 1",
+   "from": 17400
   },
   {
-   "from": 18000,
-   "text": "Leichen suchen, Riesen-Heuschrecke greift an"
+   "text": "Leichen suchen, Riesen-Heuschrecke",
+   "goal": "Leder in die Basis bringen",
+   "detail": "Auf der Karte kann man seine Leichen als Markierung sehen.",
+   "part": "Tag 1",
+   "from": 18000
   },
   {
-   "from": 18600,
-   "text": "Wieder bei null – Holz, Fasern, Metall"
+   "text": "Wieder bei null",
+   "goal": "Holz, Fasern, Metall neu sammeln",
+   "part": "Tag 1",
+   "from": 18600
   },
   {
-   "from": 19200,
-   "text": "Mit viel Leder zurück zur Basis"
+   "text": "Mit viel Leder zurück zur Basis",
+   "goal": "Betten und Rüstung craften",
+   "part": "Tag 1",
+   "from": 19200
   },
   {
-   "from": 19800,
-   "text": "Metall abbauen mit Eisen-Spitzhacke, Floß"
+   "text": "Metall abbauen, Floß",
+   "goal": "Metall für bessere Werkzeuge",
+   "detail": "Mit der Spitzhacke bekommt man Metallerz. Mit dem Floß transportieren sie es über den Fluss.",
+   "part": "Tag 1",
+   "from": 19800
   },
   {
-   "from": 20400,
-   "text": "Triceratops, Metall vom Floß holen"
+   "text": "Triceratops, Metall vom Floß holen",
+   "goal": "Erz in die Basis bringen",
+   "part": "Tag 1",
+   "from": 20400
   },
   {
-   "from": 21000,
-   "text": "Schmelzöfen aufstellen, Trikes jagen"
+   "text": "Schmelzöfen aufstellen",
+   "goal": "Erz zu Metallbarren schmelzen",
+   "detail": "Im Schmelzofen wird aus Erz Metall. Daraus werden bessere Werkzeuge.",
+   "part": "Tag 1",
+   "from": 21000
   },
   {
-   "from": 21600,
-   "text": "Erste Metall-Werkzeuge craften"
+   "text": "Erste Metall-Werkzeuge",
+   "goal": "Bessere Werkzeuge craften",
+   "detail": "Metall-Werkzeuge sammeln viel schneller als Stein-Werkzeuge.",
+   "part": "Tag 1",
+   "from": 21600
   },
   {
-   "from": 22200,
-   "text": "Erz-Mission: 500 Erz geholt"
+   "text": "Erz-Mission: 500 Erz",
+   "goal": "Viel Metall für die Basis",
+   "part": "Tag 1",
+   "from": 22200
   },
   {
-   "from": 22800,
-   "text": "Neuen Basis-Spot bauen"
+   "text": "Neuen Basis-Spot bauen",
+   "goal": "Sicherere Basis",
+   "part": "Tag 1",
+   "from": 22800
   },
   {
-   "from": 23400,
-   "text": "Flugsaurier „Bastard“ zerstört die Basis"
+   "text": "Flugsaurier „Bastard“ zerstört die Basis",
+   "goal": "Den Saurier loswerden",
+   "detail": "Ein gezähmter Flugsaurier mit falscher Einstellung (aggressiv) greift die eigene Basis an.",
+   "part": "Tag 1",
+   "from": 23400
   },
   {
-   "from": 24000,
-   "text": "Kurz Chaos in der Villa, Geburtstag"
+   "text": "Chaos in der Villa, Geburtstag",
+   "part": "Tag 1",
+   "from": 24000
   },
   {
-   "from": 24600,
-   "text": "Zucht-Plan für Dinos wird erklärt"
+   "text": "Zucht-Plan wird erklärt",
+   "goal": "Stärkere Dinos züchten",
+   "detail": "Man paart Dinos mit guten Werten, damit die Babys stärker werden.",
+   "part": "Tag 1",
+   "from": 24600
   },
   {
-   "from": 25200,
-   "text": "Feuer-Kampf, Rückblick auf die letzte Stunde"
+   "text": "Feuer-Kampf, Rückblick",
+   "part": "Tag 1",
+   "from": 25200
   },
   {
-   "from": 25800,
-   "text": "Ausklang der ersten ARK-Session"
+   "text": "Ausklang der ersten ARK-Runde",
+   "part": "Tag 1",
+   "from": 25800
   },
   {
-   "from": 27300,
    "to": 35700,
-   "text": "Pause: Abendessen und Quatschen in der Villa",
-   "skip": true
+   "text": "Pause: Essen und Quatschen in der Villa",
+   "detail": "Kein ARK. Abendessen, Geburtstag, Gespräche. Wird übersprungen.",
+   "part": "Tag 1",
+   "skip": true,
+   "from": 27300
   },
   {
-   "from": 35700,
-   "text": "Stromausfall in der Villa – Notstrom"
+   "text": "Stromausfall in der Villa",
+   "goal": "Warten auf Strom",
+   "detail": "Ein Handwerker hat die Sicherung lahmgelegt, sie laufen kurz auf Notstrom.",
+   "part": "Tag 1",
+   "from": 35700
   },
   {
-   "from": 36000,
-   "text": "Neustart mit Heno und Rumatra"
+   "text": "Neustart mit Heno und Rumatra",
+   "goal": "Gemeinsam neu anfangen",
+   "detail": "Die zwei kommen neu dazu. Alle spawnen frisch an einem neuen Startpunkt.",
+   "part": "Tag 1",
+   "from": 36000
   },
   {
-   "from": 36600,
-   "text": "Treffen am See, Freunde hinzufügen"
+   "text": "Treffen am See",
+   "goal": "Gruppe zusammenführen",
+   "detail": "Man muss sich erst als Freunde hinzufügen, um sich zu sehen.",
+   "part": "Tag 1",
+   "from": 36600
   },
   {
-   "from": 37200,
-   "text": "Basis aufbauen – Ziel Level 75"
+   "text": "Basis aufbauen – Ziel Level 75",
+   "goal": "Schnell Level sammeln",
+   "detail": "Mit höherem Level schaltet man bessere Baupläne frei.",
+   "part": "Tag 1",
+   "from": 37200
   },
   {
-   "from": 37800,
-   "text": "Pilze sammeln, dem Spino ausweichen"
+   "text": "Pilze sammeln, Spino ausweichen",
+   "goal": "Essen finden",
+   "part": "Tag 1",
+   "from": 37800
   },
   {
-   "from": 38400,
-   "text": "Speere und Steinschleuder craften"
+   "text": "Speere und Steinschleuder craften",
+   "goal": "Erste Waffen",
+   "detail": "Baupläne bekommt man mit Level-Ups.",
+   "part": "Tag 1",
+   "from": 38400
   },
   {
-   "from": 39000,
-   "text": "Leder farmen, zurück zur Basis"
+   "text": "Leder farmen, Basis gefunden",
+   "goal": "Material für Betten",
+   "part": "Tag 1",
+   "from": 39000
   },
   {
-   "from": 39600,
-   "text": "Betten bauen"
+   "text": "Betten bauen",
+   "goal": "Wiederbelebungs-Punkte",
+   "part": "Tag 1",
+   "from": 39600
   },
   {
-   "from": 40200,
-   "text": "Stegosaurus-Sattel, Dino zähmen"
+   "text": "Stegosaurus zähmen",
+   "goal": "Ersten Lasten-Dino holen",
+   "detail": "Zum Reiten braucht man einen Sattel, der erst gecraftet werden muss.",
+   "part": "Tag 1",
+   "from": 40200
   },
   {
-   "from": 40800,
-   "text": "Terror Bird erlegt, Holz farmen"
+   "text": "Terror Bird erlegt, Holz farmen",
+   "goal": "Weiter ausbauen",
+   "detail": "Danach endet das erste ARK-Kapitel; es folgt ein langer IRL-Teil, den die App überspringt.",
+   "part": "Tag 1",
+   "from": 40800
+  },
+  {
+   "text": "Tag 2: Weiter geht’s, Kampf gegen Geier",
+   "goal": "Fleisch und Rohstoffe in die Basis",
+   "detail": "Alle sind inzwischen etwa Level 60. Geier greifen an.",
+   "part": "Tag 2",
+   "from": 79200
+  },
+  {
+   "text": "Waffen reparieren, Pfeile verteilen",
+   "goal": "Ausrüstung bereit machen",
+   "part": "Tag 2",
+   "from": 80100
+  },
+  {
+   "text": "Plan für eine gefährliche Schlucht",
+   "goal": "Gegner sicher besiegen",
+   "detail": "Problem ist ein Feuer-Tiger und Echsen, die einen betäuben. Sie wollen es vorsichtig angehen.",
+   "part": "Tag 2",
+   "from": 80400
+  },
+  {
+   "text": "Wunsch: krasse Schrotflinte",
+   "goal": "Stärkere Waffen",
+   "detail": "Eine gute Flinte kostet rund 10.000 Metall. Zu viert mit Flinten wäre der Kampf machbar.",
+   "part": "Tag 2",
+   "from": 80700
+  },
+  {
+   "text": "Basis umbauen, neue Fabrik",
+   "part": "Tag 2",
+   "from": 81000
+  },
+  {
+   "text": "Neue Strategie: Flugsaurier für alle",
+   "goal": "Jeder bekommt ein Flug-Reittier",
+   "detail": "Mit Flugtieren kann man schnell Drops und Rohstoffe einsammeln, ohne zu Fuß zu sterben.",
+   "part": "Tag 2",
+   "from": 81300
+  },
+  {
+   "text": "Chitin farmen in der Wüste",
+   "goal": "Chitin für Rüstung und Munition",
+   "detail": "Chitin bekommt man von Insekten wie Skorpionen. Manche geben viel mehr als andere.",
+   "part": "Tag 2",
+   "from": 81600
+  },
+  {
+   "text": "716 Chitin in die Basis",
+   "goal": "Material für alle",
+   "detail": "Damit kann sich jeder etwas craften.",
+   "part": "Tag 2",
+   "from": 81900
+  },
+  {
+   "text": "Munitionsfabrik bauen",
+   "goal": "Viel Munition herstellen",
+   "detail": "Wertvolles kommt in eine „geheime Kiste“, damit es keiner klaut.",
+   "part": "Tag 2",
+   "from": 82200
+  },
+  {
+   "text": "Plan: Metrodon als Klimaanlage",
+   "goal": "Basis kühlen",
+   "detail": "Ein Dino, der die Temperatur senkt. Um ihn zu tragen, brauchen sie erst einen Argentavis (großer Greifvogel).",
+   "part": "Tag 2",
+   "from": 82500
+  },
+  {
+   "text": "Megatherium zähmen",
+   "goal": "Insekten leichter farmen",
+   "detail": "Das Riesenfaultier ist stark gegen Insekten.",
+   "part": "Tag 2",
+   "from": 82800
+  },
+  {
+   "text": "Zähmen mit rohem Fleisch, Tod",
+   "part": "Tag 2",
+   "from": 83100
+  },
+  {
+   "text": "Respawn, Flugdino holen",
+   "goal": "Zurück zur Gruppe",
+   "part": "Tag 2",
+   "from": 83400
+  },
+  {
+   "text": "Flint farmen",
+   "goal": "Feuerstein für Munition",
+   "detail": "Flint (Feuerstein) braucht man für Pfeile und Patronen.",
+   "part": "Tag 2",
+   "from": 83700
+  },
+  {
+   "text": "Höhle unter der Ritterburg",
+   "goal": "Versteckte Rohstoffe",
+   "part": "Tag 2",
+   "from": 84000
+  },
+  {
+   "text": "Lithium-Perlen für Strom, Idee: Greif",
+   "goal": "Strom für die Basis, schnelles Flugtier",
+   "detail": "Der Greif (Griffin) ist eines der schnellsten Flugtiere im Spiel.",
+   "part": "Tag 2",
+   "from": 84300
+  },
+  {
+   "text": "Biberdämme plündern",
+   "goal": "Silizium-Perlen holen",
+   "detail": "In Biberdämmen liegen Silizium-Perlen, die man für Elektronik braucht. Die Biber verteidigen ihren Damm.",
+   "part": "Tag 2",
+   "from": 84600
+  },
+  {
+   "text": "Biberdämme am Fluss suchen",
+   "part": "Tag 2",
+   "from": 84900
+  },
+  {
+   "text": "Gefährliche Klippenbiber",
+   "goal": "Perlen sichern",
+   "detail": "Sie bekommen 22 Silizium-Perlen.",
+   "part": "Tag 2",
+   "from": 85200
+  },
+  {
+   "text": "Warum der Greif so stark ist",
+   "goal": "Greif zähmen",
+   "detail": "Er fliegt in 5 Sekunden, wofür der Argentavis eine Minute braucht.",
+   "part": "Tag 2",
+   "from": 85500
+  },
+  {
+   "text": "Kurz IRL: Cola verschüttet",
+   "detail": "Kurze Pause in der Villa.",
+   "part": "Tag 2",
+   "from": 85800
+  },
+  {
+   "text": "Greif in die Falle locken",
+   "goal": "Greif betäuben",
+   "detail": "Man sperrt das Tier ein und schießt Narkose-Pfeile, bis es bewusstlos ist.",
+   "part": "Tag 2",
+   "from": 86400
+  },
+  {
+   "text": "Fremder Dino, Level 64",
+   "part": "Tag 2",
+   "from": 86700
+  },
+  {
+   "text": "Greif bewusstlos halten",
+   "goal": "Mehr Narkose-Pfeile holen",
+   "detail": "Ein betäubtes Tier wacht auf, wenn man es nicht weiter betäubt.",
+   "part": "Tag 2",
+   "from": 87000
+  },
+  {
+   "text": "Zu wenig Prime-Fleisch",
+   "goal": "Zähm-Futter besorgen",
+   "detail": "Prime-Fleisch (bestes Fleisch) zähmt viel schneller.",
+   "part": "Tag 2",
+   "from": 87600
+  },
+  {
+   "text": "Prime-Fleisch sammeln",
+   "goal": "Futter für den Greif",
+   "part": "Tag 2",
+   "from": 88200
+  },
+  {
+   "text": "76 Betäubungspfeile für einen Greif",
+   "goal": "Metall und Flint farmen",
+   "detail": "Ein Greif braucht so viele Pfeile, dass sie erst Unmengen Material brauchen.",
+   "part": "Tag 2",
+   "from": 88500
+  },
+  {
+   "text": "Biber schlachten, seltene Blüte",
+   "part": "Tag 2",
+   "from": 88800
+  },
+  {
+   "text": "Greif füttern",
+   "goal": "Zähmen abschließen",
+   "part": "Tag 2",
+   "from": 89100
+  },
+  {
+   "text": "Erster Greif gezähmt!",
+   "detail": "Level 22 – als „Zuchtbulle“ gefeiert.",
+   "part": "Tag 2",
+   "from": 89400
+  },
+  {
+   "text": "Kevin wird gepranked – Greif tot",
+   "detail": "Kevins Chat hat ihm eingeredet, eine Beere sei harmlos. Danach geht alles schief.",
+   "part": "Tag 2",
+   "from": 90000
+  },
+  {
+   "text": "Der große ARK-Fail",
+   "detail": "Kevin fliegt mit dem Greif in einen Skorpion, alles stirbt. Die Arbeit vom Mittag bis zum Abend ist weg.",
+   "part": "Tag 2",
+   "from": 90300
+  },
+  {
+   "text": "Aufarbeitung: wer hat was gemacht",
+   "part": "Tag 2",
+   "from": 90900
+  },
+  {
+   "text": "Nur noch ein Greif Level 13",
+   "goal": "Neuen Greif finden",
+   "part": "Tag 2",
+   "from": 91500
+  },
+  {
+   "text": "Polymer aus einem Golem-Drop",
+   "goal": "Material verteilen",
+   "detail": "Polymer braucht man für bessere Sachen.",
+   "part": "Tag 2",
+   "from": 91800
+  },
+  {
+   "to": 94380,
+   "text": "Pause: Gespräche in der Villa",
+   "detail": "Kein ARK. Persönliche Gespräche über Ängste, Schule, Berlin. Wird übersprungen.",
+   "part": "Tag 2",
+   "skip": true,
+   "from": 92280
+  },
+  {
+   "text": "Zwei T-Rex gezähmt!",
+   "detail": "Ein T-Rex mit Level 209 – richtig stark.",
+   "part": "Tag 2",
+   "from": 94500
+  },
+  {
+   "text": "Flint farmen, Ankylos züchten",
+   "goal": "Zucht starten",
+   "detail": "Sie prüfen, welche Ankylosaurier männlich und weiblich sind, um sie zu züchten.",
+   "part": "Tag 2",
+   "from": 94800
+  },
+  {
+   "text": "800 Metall in der Basis",
+   "goal": "Weiter ausbauen",
+   "part": "Tag 2",
+   "from": 95100
   }
  ]
 }

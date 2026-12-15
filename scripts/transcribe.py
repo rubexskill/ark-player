@@ -46,7 +46,7 @@ for v in data['vods']:
         # Audio direkt als Zahlenreihe holen (kein PyAV nötig)
         try:
             r = subprocess.run(['ffmpeg', '-v', 'error', '-rw_timeout', '30000000', '-ss', str(mid), '-i', url, '-t', str(SAMPLE), '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
-                               capture_output=True, timeout=180)
+                               capture_output=True, timeout=90)
         except subprocess.TimeoutExpired:
             print('Zeitüberschreitung', v['id'], t, file=sys.stderr); continue
         if r.returncode != 0 or len(r.stdout) < 16000 * 4:
