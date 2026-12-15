@@ -41,8 +41,11 @@ for v in data['vods']:
         if done_total >= MAX_SAMPLES:
             break
         # Audio direkt als Zahlenreihe holen (kein PyAV nötig)
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(mid), '-i', url, '-t', str(SAMPLE), '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
-                           capture_output=True, timeout=300)
+        try:
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-rw_timeout', '30000000', '-ss', str(mid), '-i', url, '-t', str(SAMPLE), '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                               capture_output=True, timeout=180)
+        except subprocess.TimeoutExpired:
+            print('Zeitüberschreitung', v['id'], t, file=sys.stderr); continue
         if r.returncode != 0 or len(r.stdout) < 16000 * 4:
             print('Ausschnitt fehlgeschlagen', v['id'], t, r.stderr[-300:], file=sys.stderr); continue
         audio = np.frombuffer(r.stdout, dtype=np.float32)
