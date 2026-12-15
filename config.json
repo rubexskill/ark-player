@@ -1,0 +1,8 @@
+{
+  "streamer": "trymacs",
+  "game": "ARK",
+  "label": "Trymacs · ARK",
+  "max_vods": 30,
+  "since": "2026-12-01",
+  "_hinweis": "since = nur VODs ab diesem Datum (aktuelles ARK-Projekt). Für anderen Streamer/Spiel: streamer, game, label, since ändern."
+}
