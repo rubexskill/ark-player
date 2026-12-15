@@ -174,7 +174,7 @@ function renderMissions() {
   $('#m-head').classList.toggle('hidden', !missions.length); $('#mission').classList.toggle('hidden', !missions.length);
   for (const m of missions) {
     const b = document.createElement('button'); b.className = 'm-row'; b.dataset.from = m.from;
-    b.innerHTML = `<span class="m-t">${fmt(m.from)}</span><span>${m.skip ? '⏭ ' : ''}${m.text}</span>`;
+    b.innerHTML = `<span class="m-t">${fmt(m.from)}</span><span><span class="m-title">${m.skip ? '⏭ ' : ''}${m.text}</span>${m.detail ? `<span class="m-detail">${m.detail}</span>` : ''}</span>`;
     b.addEventListener('click', () => { if (player) { player.seek(m.from); updatePos(m.from); toast('Springe zu: ' + m.text); } });
     list.appendChild(b);
   }
@@ -185,6 +185,9 @@ function updateMission(t) {
   const m = missionAt(t);
   if (m === lastMission) return; lastMission = m;
   $('#m-now').textContent = m ? m.text : '–';
+  $('#m-detail').textContent = (m && m.detail) || '';
+  $('#m-goal').textContent = (m && m.goal) ? 'Ziel: ' + m.goal : '';
+  $('#m-part').textContent = (m && m.part) || '';
   document.querySelectorAll('.m-row').forEach((r) => r.classList.toggle('cur', m && +r.dataset.from === m.from));
 }
 

@@ -54,3 +54,11 @@ h1 { margin:2px 0 0; font-size:30px; letter-spacing:-.02em; }
 .m-row.cur { color:var(--ark); }
 .m-row.cur .m-t { color:var(--ark); }
 .timeline .mk { position:absolute; top:0; bottom:0; width:2px; background:rgba(255,255,255,.35); z-index:1; }
+
+.m-goal { color:var(--ark); font-size:14px; font-weight:600; margin-top:6px; }
+.m-goal:empty, .m-desc:empty { display:none; }
+.m-desc { color:var(--dim); font-size:14px; margin-top:4px; line-height:1.45; }
+#m-part { color:var(--dim); font-weight:600; text-transform:none; letter-spacing:0; margin-left:6px; }
+.m-title { display:block; }
+.m-detail { display:block; color:var(--dim); font-size:13px; margin-top:2px; line-height:1.4; }
+.m-row.cur .m-detail { color:var(--text); }
