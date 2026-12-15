@@ -47,6 +47,9 @@ for e in list_archives():
     if not chapters:  # ohne Kapitel: ganzes VOD als ein Abschnitt (Spiel unbekannt)
         chapters = [{'start_time': 0, 'end_time': dur, 'title': i.get('game') or ''}]
     segs = [{'start': int(c['start_time']), 'end': int(c.get('end_time') or dur), 'game': c.get('title') or ''} for c in chapters]
+    if segs:  # letztes Kapitel läuft bis zum Ende (bei Live-VODs fehlt sonst das Ende)
+        segs[-1]['end'] = max(segs[-1]['end'], dur)
+    segs = [s for s in segs if s['end'] > s['start']]
     ark = [s for s in segs if game_re.search(s['game'])]
     vods.append({
         'id': vid, 'title': i.get('title') or '', 'date': i.get('upload_date') or '',

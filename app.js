@@ -115,6 +115,8 @@ function tick() {
   if (!player || !cur || !player.getCurrentTime) return;
   const t = player.getCurrentTime();
   if (player.isPaused && player.isPaused()) { updatePos(t); return; }
+  const sk = onlyArk && missions.find((m) => m.skip && t >= m.from && t < m.to - 2);
+  if (sk) { player.seek(sk.to); toast('Pause übersprungen ›'); updatePos(sk.to); return; }
   if (onlyArk && t > 0 && !segAt(t)) {
     const n = nextSeg(t);
     if (n) { player.seek(n.start); toast('Pause übersprungen ›'); updatePos(n.start); return; }
@@ -128,7 +130,8 @@ function updatePos(t) {
   const d = cur.duration || 1;
   updateMission(t);
   $('#tl-pos').style.left = (100 * t / d) + '%';
-  const remain = cur.ark.reduce((a, s) => a + Math.max(0, s.end - Math.max(s.start, t)), 0);
+  const skipped = missions.filter((m) => m.skip).reduce((a, m) => a + Math.max(0, m.to - Math.max(m.from, t)), 0);
+  const remain = Math.max(0, cur.ark.reduce((a, s) => a + Math.max(0, s.end - Math.max(s.start, t)), 0) - (onlyArk ? skipped : 0));
   $('#t-now').textContent = fmt(t);
   $('#t-left').textContent = 'noch ' + hm(remain) + ' ARK';
 }
@@ -171,7 +174,7 @@ function renderMissions() {
   $('#m-head').classList.toggle('hidden', !missions.length); $('#mission').classList.toggle('hidden', !missions.length);
   for (const m of missions) {
     const b = document.createElement('button'); b.className = 'm-row'; b.dataset.from = m.from;
-    b.innerHTML = `<span class="m-t">${fmt(m.from)}</span><span>${m.text}</span>`;
+    b.innerHTML = `<span class="m-t">${fmt(m.from)}</span><span>${m.skip ? '⏭ ' : ''}${m.text}</span>`;
     b.addEventListener('click', () => { if (player) { player.seek(m.from); updatePos(m.from); toast('Springe zu: ' + m.text); } });
     list.appendChild(b);
   }

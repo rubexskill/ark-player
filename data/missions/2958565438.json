@@ -1,0 +1,180 @@
+{
+ "vod": "2958565438",
+ "note": "Zusammengefasst aus 60-s-Ausschnitten alle 10 Minuten; Zeiten ±5 Min.",
+ "missions": [
+  {
+   "from": 6900,
+   "text": "Charakter erstellen und auf den Server kommen"
+  },
+  {
+   "from": 7800,
+   "text": "Startpunkt auf der Karte aussuchen"
+  },
+  {
+   "from": 8400,
+   "text": "Grafik einstellen, erste Schritte auf der Insel"
+  },
+  {
+   "from": 9000,
+   "text": "Stamm gründen, erste Basis am See"
+  },
+  {
+   "from": 9600,
+   "text": "Ein Spino zerstört die Basis – alles weg, Neustart"
+  },
+  {
+   "from": 10200,
+   "text": "Plan: Essen, Lager und Metall finden"
+  },
+  {
+   "from": 10800,
+   "text": "Rohstoffe sammeln, erster Stegosaurus"
+  },
+  {
+   "from": 11400,
+   "text": "Raptor tötet Trymacs, Basis bekommt Licht"
+  },
+  {
+   "from": 12000,
+   "text": "Neue Liste: Bolas für Raptoren, Basis aus Holz ausbauen"
+  },
+  {
+   "from": 12600,
+   "text": "Rohstoffe farmen – das Bett geht kaputt"
+  },
+  {
+   "from": 13200,
+   "text": "Leder und Stroh sammeln, Leichen einsammeln"
+  },
+  {
+   "from": 13800,
+   "text": "Jagd mit Bogen – ein Rudel überrennt sie"
+  },
+  {
+   "from": 14400,
+   "text": "Mikro-Chaos, Loot zurückholen"
+  },
+  {
+   "from": 15000,
+   "text": "Streit ums Stroh, Basis weiterbauen"
+  },
+  {
+   "from": 15600,
+   "text": "Zweite Basis an einem schönen Spot"
+  },
+  {
+   "from": 16200,
+   "text": "Tod durch einen Riesen-Dino, Ausrüstung verloren"
+  },
+  {
+   "from": 16800,
+   "text": "Betten bauen, am Meer Leder jagen"
+  },
+  {
+   "from": 17400,
+   "text": "Sonnenuntergang am Wasser, Nebel-Einstellungen"
+  },
+  {
+   "from": 18000,
+   "text": "Leichen suchen, Riesen-Heuschrecke greift an"
+  },
+  {
+   "from": 18600,
+   "text": "Wieder bei null – Holz, Fasern, Metall"
+  },
+  {
+   "from": 19200,
+   "text": "Mit viel Leder zurück zur Basis"
+  },
+  {
+   "from": 19800,
+   "text": "Metall abbauen mit Eisen-Spitzhacke, Floß"
+  },
+  {
+   "from": 20400,
+   "text": "Triceratops, Metall vom Floß holen"
+  },
+  {
+   "from": 21000,
+   "text": "Schmelzöfen aufstellen, Trikes jagen"
+  },
+  {
+   "from": 21600,
+   "text": "Erste Metall-Werkzeuge craften"
+  },
+  {
+   "from": 22200,
+   "text": "Erz-Mission: 500 Erz geholt"
+  },
+  {
+   "from": 22800,
+   "text": "Neuen Basis-Spot bauen"
+  },
+  {
+   "from": 23400,
+   "text": "Flugsaurier „Bastard“ zerstört die Basis"
+  },
+  {
+   "from": 24000,
+   "text": "Kurz Chaos in der Villa, Geburtstag"
+  },
+  {
+   "from": 24600,
+   "text": "Zucht-Plan für Dinos wird erklärt"
+  },
+  {
+   "from": 25200,
+   "text": "Feuer-Kampf, Rückblick auf die letzte Stunde"
+  },
+  {
+   "from": 25800,
+   "text": "Ausklang der ersten ARK-Session"
+  },
+  {
+   "from": 27300,
+   "to": 35700,
+   "text": "Pause: Abendessen und Quatschen in der Villa",
+   "skip": true
+  },
+  {
+   "from": 35700,
+   "text": "Stromausfall in der Villa – Notstrom"
+  },
+  {
+   "from": 36000,
+   "text": "Neustart mit Heno und Rumatra"
+  },
+  {
+   "from": 36600,
+   "text": "Treffen am See, Freunde hinzufügen"
+  },
+  {
+   "from": 37200,
+   "text": "Basis aufbauen – Ziel Level 75"
+  },
+  {
+   "from": 37800,
+   "text": "Pilze sammeln, dem Spino ausweichen"
+  },
+  {
+   "from": 38400,
+   "text": "Speere und Steinschleuder craften"
+  },
+  {
+   "from": 39000,
+   "text": "Leder farmen, zurück zur Basis"
+  },
+  {
+   "from": 39600,
+   "text": "Betten bauen"
+  },
+  {
+   "from": 40200,
+   "text": "Stegosaurus-Sattel, Dino zähmen"
+  },
+  {
+   "from": 40800,
+   "text": "Terror Bird erlegt, Holz farmen"
+  }
+ ]
+}
