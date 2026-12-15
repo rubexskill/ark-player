@@ -4,7 +4,8 @@ on:
     - cron: '47 */3 * * *'
   workflow_dispatch:
     inputs:
-      max_samples: { description: 'Max. Ausschnitte', default: '80' }
+      max_samples: { description: 'Max. Ausschnitte', default: '120' }
+      priority_from: { description: 'Ab Sekunde zuerst', default: '0' }
 permissions:
   contents: write
 concurrency: { group: update, cancel-in-progress: false }
@@ -21,7 +22,9 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: whisper-small }
       - run: python scripts/transcribe.py
-        env: { MAX_SAMPLES: "${{ github.event.inputs.max_samples || '80' }}" }
+        env:
+          MAX_SAMPLES: "${{ github.event.inputs.max_samples || '120' }}"
+          PRIORITY_FROM: "${{ github.event.inputs.priority_from || '0' }}"
       - name: Speichern
         if: always()
         run: |

@@ -6,7 +6,8 @@ from pathlib import Path
 from faster_whisper import WhisperModel
 
 ROOT = Path(__file__).resolve().parent.parent
-BLOCK, SAMPLE = 600, 60
+BLOCK, SAMPLE = 300, 90  # alle 5 Minuten 90 Sekunden reinhören
+PRIORITY_FROM = int(os.environ.get('PRIORITY_FROM', '0'))
 MAX_SAMPLES = int(os.environ.get('MAX_SAMPLES', '80'))
 data = json.loads((ROOT / 'data/vods.json').read_text(encoding='utf-8'))
 model = None
@@ -32,6 +33,8 @@ for v in data['vods']:
             t += BLOCK
     if not todo:
         continue
+    # neueste Teile bzw. ab PRIORITY_FROM zuerst
+    todo.sort(key=lambda x: (x[0] < PRIORITY_FROM, x[0]))
     url = audio_url(v['id'])
     if not url:
         print('keine Audio-URL für', v['id'], file=sys.stderr); continue
