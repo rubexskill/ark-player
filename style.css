@@ -45,3 +45,12 @@ h1 { margin:2px 0 0; font-size:30px; letter-spacing:-.02em; }
 .btn { border:0; border-radius:12px; height:48px; padding:0 20px; background:var(--accent); color:#fff; font-weight:700; font-size:16px; }
 .next { margin-top:16px; background:var(--card); border-radius:var(--r); padding:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .toast { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(24px + env(safe-area-inset-bottom)); background:var(--card2); color:var(--text); padding:10px 16px; border-radius:999px; font-size:14px; z-index:10; box-shadow:0 6px 24px rgba(0,0,0,.4); }
+
+.mission { margin-top:14px; background:var(--card); border-radius:var(--r); padding:12px 14px; border-left:4px solid var(--ark); }
+.m-label { color:var(--ark); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.m-now { font-weight:600; margin-top:2px; }
+.m-row { display:flex; gap:12px; width:100%; text-align:left; border:0; background:transparent; color:var(--text); padding:10px 4px; border-bottom:1px solid var(--line); min-height:44px; font-size:15px; }
+.m-row .m-t { color:var(--dim); font-variant-numeric:tabular-nums; width:64px; flex:none; }
+.m-row.cur { color:var(--ark); }
+.m-row.cur .m-t { color:var(--ark); }
+.timeline .mk { position:absolute; top:0; bottom:0; width:2px; background:rgba(255,255,255,.35); z-index:1; }

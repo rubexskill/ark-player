@@ -8,6 +8,7 @@ const store = {
 let data = { vods: [] };
 let player = null, cur = null, ticker = null, lastSave = 0;
 let onlyArk = store.get('onlyArk', true);
+let missions = [];
 
 const fmt = (s) => {
   s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
@@ -79,6 +80,8 @@ function open(v) {
   $('#home').classList.add('hidden'); $('#watch').classList.remove('hidden'); $('#next').classList.add('hidden');
   $('#w-title').textContent = `Tag ${dayNo(v)} · ${dateDe(v.date)}`;
   $('#w-sub').textContent = v.title;
+  missions = []; renderMissions();
+  loadMissions(v);
   drawTimeline();
   let start = pos(v);
   if (!start || isDone(v)) start = v.ark[0].start;
@@ -123,6 +126,7 @@ function tick() {
 
 function updatePos(t) {
   const d = cur.duration || 1;
+  updateMission(t);
   $('#tl-pos').style.left = (100 * t / d) + '%';
   const remain = cur.ark.reduce((a, s) => a + Math.max(0, s.end - Math.max(s.start, t)), 0);
   $('#t-now').textContent = fmt(t);
@@ -140,12 +144,45 @@ function finished() {
 
 function drawTimeline() {
   const tl = $('#timeline'); tl.querySelectorAll('.seg').forEach((e) => e.remove());
+  tl.querySelectorAll('.mk').forEach((e) => e.remove());
   const d = cur.duration || 1;
+  for (const m of missions) { const e = document.createElement('div'); e.className = 'mk'; e.style.left = (100 * m.from / d) + '%'; tl.appendChild(e); }
   for (const s of cur.ark) {
     const e = document.createElement('div'); e.className = 'seg';
     e.style.left = (100 * s.start / d) + '%'; e.style.width = (100 * (s.end - s.start) / d) + '%';
     tl.appendChild(e);
   }
+}
+
+// --- Missionen: was die Leute gerade machen (aus der Mitschrift zusammengefasst) ---
+async function loadMissions(v) {
+  try {
+    const r = await fetch(`data/missions/${v.id}.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = await r.json();
+    if (cur !== v) return;
+    missions = (m.missions || m).filter((x) => x && x.text).sort((a, b) => a.from - b.from);
+    renderMissions(); drawTimeline();
+  } catch {}
+}
+function missionAt(t) { let m = null; for (const x of missions) { if (x.from <= t + 1) m = x; else break; } return m; }
+function renderMissions() {
+  const list = $('#m-list'); list.innerHTML = '';
+  $('#m-head').classList.toggle('hidden', !missions.length); $('#mission').classList.toggle('hidden', !missions.length);
+  for (const m of missions) {
+    const b = document.createElement('button'); b.className = 'm-row'; b.dataset.from = m.from;
+    b.innerHTML = `<span class="m-t">${fmt(m.from)}</span><span>${m.text}</span>`;
+    b.addEventListener('click', () => { if (player) { player.seek(m.from); updatePos(m.from); toast('Springe zu: ' + m.text); } });
+    list.appendChild(b);
+  }
+}
+let lastMission = null;
+function updateMission(t) {
+  if (!missions.length) return;
+  const m = missionAt(t);
+  if (m === lastMission) return; lastMission = m;
+  $('#m-now').textContent = m ? m.text : '–';
+  document.querySelectorAll('.m-row').forEach((r) => r.classList.toggle('cur', m && +r.dataset.from === m.from));
 }
 
 // Antippen/Ziehen auf der Zeitleiste = springen
