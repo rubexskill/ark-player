@@ -1,6 +1,7 @@
 """Hört in jeden 10-Minuten-Block der ARK-Abschnitte kurz rein (60 s) und schreibt mit,
 was gesagt wird. Daraus entstehen die Missions-Infos in der App. Nur Text wird gespeichert."""
 import json, subprocess, sys, time, os
+import numpy as np
 from pathlib import Path
 from faster_whisper import WhisperModel
 
@@ -39,12 +40,13 @@ for v in data['vods']:
     for t, mid in todo:
         if done_total >= MAX_SAMPLES:
             break
-        wav = Path('/tmp/s.wav')
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(mid), '-i', url, '-t', str(SAMPLE), '-vn', '-ac', '1', '-ar', '16000', str(wav)],
+        # Audio direkt als Zahlenreihe holen (kein PyAV nötig)
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(mid), '-i', url, '-t', str(SAMPLE), '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
                            capture_output=True, timeout=300)
-        if r.returncode != 0 or not wav.exists():
+        if r.returncode != 0 or len(r.stdout) < 16000 * 4:
             print('Ausschnitt fehlgeschlagen', v['id'], t, r.stderr[-300:], file=sys.stderr); continue
-        segs, _ = model.transcribe(str(wav), language='de', vad_filter=True, beam_size=1)
+        audio = np.frombuffer(r.stdout, dtype=np.float32)
+        segs, _ = model.transcribe(audio, language='de', vad_filter=True, beam_size=1)
         tr[str(t)] = ' '.join(x.text.strip() for x in segs).strip()
         done_total += 1
         out.write_text(json.dumps(dict(sorted(tr.items(), key=lambda kv: int(kv[0]))), ensure_ascii=False, indent=1), encoding='utf-8')
