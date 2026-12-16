@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1797426669,
+ "updated": 1797436029,
  "vods": [
   {
    "id": "2946334780",
@@ -317,27 +317,27 @@
   },
   {
    "id": "2960280542",
-   "title": "5 Tage krasseste ARK Lan des Jahres! | !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-16 13:10",
+   "title": "5 Tage krasseste ARK Lan des Jahres! | !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-16 15:46",
    "date": "20261216",
    "timestamp": 1797422069,
-   "duration": 4589,
+   "duration": 13949,
    "live": true,
    "thumbnail": null,
    "segments": [
     {
      "start": 0,
-     "end": 4589,
+     "end": 13949,
      "game": "ARK: Survival Ascended"
     }
    ],
    "ark": [
     {
      "start": 0,
-     "end": 4589,
+     "end": 13949,
      "game": "ARK: Survival Ascended"
     }
    ],
-   "arkSeconds": 4589
+   "arkSeconds": 13949
   }
  ]
 }
