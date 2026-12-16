@@ -135,11 +135,14 @@ function tick() {
 function watchdog(t) {
   if (Math.abs(t - lastT) > 0.2) { lastT = t; stuckSince = 0; return; }
   if (!stuckSince) { stuckSince = Date.now(); return; }
-  if (Date.now() - stuckSince > 15000 && Date.now() - lastRescue > 60000) { lastRescue = Date.now(); reloadPlayer('Video hing – neu geladen'); }
+  if (Date.now() - stuckSince < 8000) return;
+  // Twitch-VODs haben manchmal kaputte Stellen. Erst 10 s vorspringen, hilft das nicht: Player neu laden, etwas weiter.
+  if (Date.now() - lastRescue > 60000) { lastRescue = Date.now(); seekTo(t + 10, 'Video hing – 10 s übersprungen'); }
+  else { lastRescue = Date.now(); lastT = t + 20; reloadPlayer('Video hing – neu geladen'); }
 }
 function reloadPlayer(msg) {
   if (!cur) return;
-  const t = Math.max(lastT > 0 ? lastT : 0, 0) || pos(cur) || cur.ark[0].start;
+  const t = (lastT > 0 ? lastT : 0) || pos(cur) || cur.ark[0].start;
   store.set('pos:' + cur.id, Math.floor(t));
   createPlayer(t); if (msg) toast(msg);
 }
