@@ -9,6 +9,14 @@ let data = { vods: [] };
 let player = null, cur = null, ticker = null, lastSave = 0;
 let onlyArk = store.get('onlyArk', true);
 let missions = [];
+let seekLock = 0, lastT = -1, stuckSince = 0, lastRescue = 0;
+// Twitch springt beim Spulen an den Anfang des Video-Stücks (ein paar Sekunden früher).
+// Darum: Ziel etwas nach hinten, danach ein paar Sekunden nicht erneut automatisch springen.
+function seekTo(t, msg) {
+  if (!player) return;
+  player.seek(Math.max(0, t)); seekLock = Date.now() + 6000; stuckSince = 0;
+  updatePos(t); if (msg) toast(msg);
+}
 
 const fmt = (s) => {
   s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
@@ -71,8 +79,8 @@ document.addEventListener('click', (e) => {
 });
 
 // --- Abspielen ---
-function segAt(t) { return cur.ark.find((s) => t >= s.start - 1 && t < s.end - 1); }
-function nextSeg(t) { return cur.ark.find((s) => s.start > t); }
+function segAt(t) { return cur.ark.find((s) => t >= s.start - 20 && t < s.end - 1); }
+function nextSeg(t) { return cur.ark.find((s) => s.start > t - 20 && !(t >= s.start - 20 && t < s.end - 1)); }
 
 function open(v) {
   if (!v) return;
@@ -86,12 +94,7 @@ function open(v) {
   let start = pos(v);
   if (!start || isDone(v)) start = v.ark[0].start;
   if (onlyArk && !segAt(start)) { const n = nextSeg(start); start = n ? n.start : v.ark[0].start; }
-  $('#player').innerHTML = '';
-  player = new Twitch.Player('player', {
-    video: 'v' + v.id, parent: [location.hostname], width: '100%', height: '100%', autoplay: true,
-    time: `${Math.floor(start / 3600)}h${Math.floor(start / 60) % 60}m${Math.floor(start % 60)}s`,
-  });
-  player.addEventListener(Twitch.Player.ENDED, finished);
+  createPlayer(start);
   clearInterval(ticker); ticker = setInterval(tick, 1000);
   history.pushState({ v: v.id }, '');
 }
@@ -115,15 +118,39 @@ function tick() {
   if (!player || !cur || !player.getCurrentTime) return;
   const t = player.getCurrentTime();
   if (player.isPaused && player.isPaused()) { updatePos(t); return; }
-  const sk = onlyArk && missions.find((m) => m.skip && t >= m.from && t < m.to - 2);
-  if (sk) { player.seek(sk.to); toast('Pause übersprungen ›'); updatePos(sk.to); return; }
+  watchdog(t);
+  if (Date.now() < seekLock) { updatePos(t); return; }
+  const sk = onlyArk && missions.find((m) => m.skip && t >= m.from && t < m.to - 20);
+  if (sk) { seekTo(sk.to + 5, 'Pause übersprungen ›'); return; }
   if (onlyArk && t > 0 && !segAt(t)) {
     const n = nextSeg(t);
-    if (n) { player.seek(n.start); toast('Pause übersprungen ›'); updatePos(n.start); return; }
+    if (n) { seekTo(n.start + 5, 'Pause übersprungen ›'); return; }
     const last = cur.ark[cur.ark.length - 1];
     if (t >= last.end - 1 && !cur.live) { finished(); return; }
   }
   updatePos(t); save(false);
+}
+
+// Hängt das Video (läuft angeblich, aber die Zeit bewegt sich 15 s nicht), Player an gleicher Stelle neu laden.
+function watchdog(t) {
+  if (Math.abs(t - lastT) > 0.2) { lastT = t; stuckSince = 0; return; }
+  if (!stuckSince) { stuckSince = Date.now(); return; }
+  if (Date.now() - stuckSince > 15000 && Date.now() - lastRescue > 60000) { lastRescue = Date.now(); reloadPlayer('Video hing – neu geladen'); }
+}
+function reloadPlayer(msg) {
+  if (!cur) return;
+  const t = Math.max(lastT > 0 ? lastT : 0, 0) || pos(cur) || cur.ark[0].start;
+  store.set('pos:' + cur.id, Math.floor(t));
+  createPlayer(t); if (msg) toast(msg);
+}
+function createPlayer(start) {
+  $('#player').innerHTML = '';
+  player = new Twitch.Player('player', {
+    video: 'v' + cur.id, parent: [location.hostname], width: '100%', height: '100%', autoplay: true,
+    time: `${Math.floor(start / 3600)}h${Math.floor(start / 60) % 60}m${Math.floor(start % 60)}s`,
+  });
+  player.addEventListener(Twitch.Player.ENDED, finished);
+  seekLock = Date.now() + 8000; stuckSince = 0; lastT = -1;
 }
 
 function updatePos(t) {
@@ -175,7 +202,7 @@ function renderMissions() {
   for (const m of missions) {
     const b = document.createElement('button'); b.className = 'm-row'; b.dataset.from = m.from;
     b.innerHTML = `<span class="m-t">${fmt(m.from)}</span><span><span class="m-title">${m.skip ? '⏭ ' : ''}${m.text}</span>${m.detail ? `<span class="m-detail">${m.detail}</span>` : ''}</span>`;
-    b.addEventListener('click', () => { if (player) { player.seek(m.from); updatePos(m.from); toast('Springe zu: ' + m.text); } });
+    b.addEventListener('click', () => seekTo(m.from, 'Springe zu: ' + m.text));
     list.appendChild(b);
   }
 }
@@ -197,20 +224,21 @@ function seekFromTimeline(ev) {
   const r = $('#timeline').getBoundingClientRect();
   const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
   const t = Math.max(0, Math.min(1, x / r.width)) * cur.duration;
-  player.seek(t); updatePos(t);
+  seekTo(t);
 }
 $('#timeline').addEventListener('pointerdown', (e) => { seekFromTimeline(e); });
 
 document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
-  if (!player) return; const t = player.getCurrentTime() + Number(b.dataset.jump); player.seek(Math.max(0, t)); updatePos(t);
+  if (!player) return; seekTo(player.getCurrentTime() + Number(b.dataset.jump));
 }));
-$('#skip-pause').addEventListener('click', () => { if (!player) return; const t = player.getCurrentTime() + 300; player.seek(t); updatePos(t); toast('+5 Minuten'); });
+$('#skip-pause').addEventListener('click', () => { if (!player) return; seekTo(player.getCurrentTime() + 300, '+5 Minuten'); });
+$('#reload').addEventListener('click', () => reloadPlayer('Neu geladen'));
 $('#time-set').addEventListener('click', () => {
   if (!cur || !player) return;
   const v = prompt('Ab welcher Stelle im VOD? (z. B. 9:08:53)', fmt(player.getCurrentTime()));
   const t = v == null ? null : parseTime(v);
   if (t == null) return;
-  player.seek(t); updatePos(t); store.set('pos:' + cur.id, t); toast('Weiter ab ' + fmt(t));
+  store.set('pos:' + cur.id, t); seekTo(t, 'Weiter ab ' + fmt(t));
 });
 function setToggle() { const b = $('#skip-toggle'); b.classList.toggle('off', !onlyArk); b.textContent = onlyArk ? 'Nur ARK' : 'Alles'; }
 $('#skip-toggle').addEventListener('click', () => { onlyArk = !onlyArk; store.set('onlyArk', onlyArk); setToggle(); toast(onlyArk ? 'Springt über alles außer ARK' : 'Spielt alles ab'); });
