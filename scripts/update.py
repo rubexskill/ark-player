@@ -23,8 +23,11 @@ def vod_info(vid):
     with yt_dlp.YoutubeDL(opts) as y:
         return y.extract_info(f'https://www.twitch.tv/videos/{vid}', download=False)
 
+entries = list_archives()
+if not entries:
+    print('Twitch-Liste leer oder nicht erreichbar – alte Daten bleiben'); sys.exit(0)
 vods = []
-for e in list_archives():
+for e in entries:
     vid = str(e.get('id') or e.get('url', '')).lstrip('v').split('/')[-1].lstrip('v')
     if not vid.isdigit():
         continue
@@ -59,6 +62,9 @@ for e in list_archives():
     })
     time.sleep(2)
 
+# VODs mit ARK nie verlieren, auch wenn Twitch sie gerade nicht mitliefert
+seen = {v['id'] for v in vods}
+vods += [v for v in known.values() if v['id'] not in seen and v.get('ark')]
 vods.sort(key=lambda v: v.get('timestamp') or 0)
 data = {'streamer': cfg['streamer'], 'game': cfg['game'], 'updated': int(time.time()), 'vods': vods}
 new_txt = json.dumps(data, ensure_ascii=False, indent=1)
