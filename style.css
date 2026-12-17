@@ -62,3 +62,5 @@ h1 { margin:2px 0 0; font-size:30px; letter-spacing:-.02em; }
 .m-title { display:block; }
 .m-detail { display:block; color:var(--dim); font-size:13px; margin-top:2px; line-height:1.4; }
 .m-row.cur .m-detail { color:var(--text); }
+
+.timeline .skp { position:absolute; top:0; bottom:0; background:repeating-linear-gradient(45deg,#2e2e36 0 6px,#24242b 6px 12px); z-index:1; }

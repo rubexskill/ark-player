@@ -34,7 +34,8 @@ for v in data['vods']:
     if not todo:
         continue
     # neueste Teile bzw. ab PRIORITY_FROM zuerst
-    todo.sort(key=lambda x: (x[0] < PRIORITY_FROM, x[0]))
+    # erst grob (alle 10 Min.), dann fein (dazwischen); ab PRIORITY_FROM zuerst
+    todo.sort(key=lambda x: (x[0] < PRIORITY_FROM, x[0] % 600 != 0, x[0]))
     url = audio_url(v['id'])
     if not url:
         print('keine Audio-URL für', v['id'], file=sys.stderr); continue
