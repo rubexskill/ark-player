@@ -110,13 +110,14 @@ function close() {
 function save(force) {
   if (!player || !cur) return;
   const t = player.getCurrentTime ? player.getCurrentTime() : 0;
-  if (!t) return;
+  if (!t || (t < 5 && pos(cur) > 60)) return;
   if (force || Date.now() - lastSave > 5000) { store.set('pos:' + cur.id, Math.floor(t)); lastSave = Date.now(); }
 }
 
 function tick() {
   if (!player || !cur || !player.getCurrentTime) return;
   const t = player.getCurrentTime();
+  if (t < 1 && lastT > 60) { watchdog(t); return; }
   if (player.isPaused && player.isPaused()) { updatePos(t); return; }
   watchdog(t);
   if (Date.now() < seekLock) { updatePos(t); return; }
@@ -133,6 +134,7 @@ function tick() {
 
 // Hängt das Video (läuft angeblich, aber die Zeit bewegt sich 15 s nicht), Player an gleicher Stelle neu laden.
 function watchdog(t) {
+  if (t < 1 && lastT > 60 && Date.now() > seekLock) { lastRescue = Date.now(); reloadPlayer('Player war kaputt – neu geladen'); return; }
   if (Math.abs(t - lastT) > 0.2) { lastT = t; stuckSince = 0; return; }
   if (!stuckSince) { stuckSince = Date.now(); return; }
   if (Date.now() - stuckSince < 8000) return;
@@ -248,7 +250,15 @@ $('#skip-toggle').addEventListener('click', () => { onlyArk = !onlyArk; store.se
 $('#back').addEventListener('click', () => history.back());
 window.addEventListener('popstate', () => { if (cur) close(); });
 $('#refresh').addEventListener('click', load);
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); else if (!cur) load(); });
+// iPhone/iPad: Nach dem Rauswischen ist der Twitch-Player oft kaputt (schwarz, Fehler #3000, Zeit 0:00).
+// Darum beim Verlassen die Stelle sichern und beim Zurückkommen den Player an genau dieser Stelle neu aufbauen.
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { save(true); hiddenAt = Date.now(); return; }
+  if (!cur) { load(); return; }
+  if (Date.now() - hiddenAt > 1500) { const t = pos(cur); lastT = t; createPlayer(t); toast('Weiter ab ' + fmt(t)); }
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted && cur) { const t = pos(cur); lastT = t; createPlayer(t); } });
 window.addEventListener('pagehide', () => save(true));
 setToggle();
 load();
