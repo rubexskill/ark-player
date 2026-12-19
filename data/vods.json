@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1797556395,
+ "updated": 1797701469,
  "vods": [
   {
    "id": "2946334780",
@@ -338,6 +338,24 @@
     }
    ],
    "arkSeconds": 129299
+  },
+  {
+   "id": "2963203379",
+   "title": "React auf geile Videos! 20 Uhr verlorene Pokemon Sammlung wieder gefunden! Danach Carrot Planet| !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-19 17:31",
+   "date": "20261219",
+   "timestamp": 1797700950,
+   "duration": 511,
+   "live": true,
+   "thumbnail": null,
+   "segments": [
+    {
+     "start": 0,
+     "end": 511,
+     "game": "Just Chatting"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
   }
  ]
 }
