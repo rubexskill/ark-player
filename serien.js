@@ -6,6 +6,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('med:' + k, JSON.stringify(v)); } catch {} },
 };
 let S = [], cur = null, idx = 0, player = null, kind = '', tick = null, want = 0, synced = false, lastSave = 0;
+let seekLock = 0, lastT = 0, stuckSince = 0, hiddenAt = 0, playing = false;
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const hm = (s) => { const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60; return h ? `${h} Std ${m} Min` : `${m} Min`; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), 2200); }
@@ -81,15 +82,20 @@ function renderEps() {
 }
 function stopPlayer() {
   clearInterval(tick); tick = null;
-  try { if (player && cur) { const e = cur.episodes[idx]; const t = now(); if (synced && t != null) save(cur, e, t - (e.start || 0)); } } catch {}
+  try { if (player && cur) { const e = cur.episodes[idx]; const t = now(); if (synced && t != null && t > 5) save(cur, e, t - (e.start || 0)); } } catch {}
   try { player && player.destroy && player.destroy(); } catch {}
   player = null; $('#player').innerHTML = '';
 }
 function now() { try { return kind === 'yt' ? player.getCurrentTime() : player.getCurrentTime(); } catch { return null; } }
-function playEp(i, auto) {
-  stopPlayer(); idx = i; renderEps();
+function playEp(i, auto, keep) {
   const e = cur.episodes[i]; let rel = done(cur, e) ? 0 : watched(cur, e); if (rel > len(e) - 30) rel = 0;
-  want = (e.start || 0) + rel; synced = want < 5;
+  // Gleicher YouTube-Player weiter benutzen (iPhone erlaubt Autoplay sonst nicht)
+  if (keep && kind === 'yt' && player && player.loadVideoById && cur.type === 'youtube') {
+    idx = i; renderEps(); want = rel; synced = want < 5; seekLock = Date.now() + 4000; lastT = 0; stuckSince = 0; playing = false;
+    try { player.loadVideoById({ videoId: e.id, startSeconds: Math.floor(want) }); return; } catch {}
+  }
+  stopPlayer(); idx = i; renderEps();
+  want = (e.start || 0) + rel; synced = want < 5; seekLock = Date.now() + 4000; lastT = 0; stuckSince = 0;
   const div = document.createElement('div'); div.id = 'pl'; $('#player').appendChild(div);
   if (cur.type === 'youtube') {
     kind = 'yt';
@@ -97,27 +103,55 @@ function playEp(i, auto) {
       player = new YT.Player('pl', { width: '100%', height: '100%', videoId: e.id,
         playerVars: { start: Math.floor(want), playsinline: 1, rel: 0, autoplay: auto ? 1 : 0 },
         events: { onStateChange: (ev) => {
-          if (ev.data === YT.PlayerState.PLAYING && !synced) { const t = player.getCurrentTime(); if (Math.abs(t - want) > 20) player.seekTo(want, true); synced = true; }
-          if (ev.data === YT.PlayerState.ENDED) { save(cur, e, len(e)); nextAuto(); }
+          playing = ev.data === YT.PlayerState.PLAYING;
+          if (playing && !synced) { const t = player.getCurrentTime(); if (Math.abs(t - want) > 20) { player.seekTo(want, true); seekLock = Date.now() + 4000; } else synced = true; }
+          if (ev.data === YT.PlayerState.ENDED) { const ce = cur.episodes[idx]; save(cur, ce, len(ce)); nextAuto(); }
         } } });
     };
     if (window.YT && YT.Player) make(); else { const o = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { o && o(); make(); }; }
   } else {
     kind = 'tw';
     player = new Twitch.Player('pl', { video: e.id, time: fmt(want).replace(/^(\d+):(\d+):(\d+)$/, '$1h$2m$3s').replace(/^(\d+):(\d+)$/, '$1m$2s'), autoplay: !!auto, width: '100%', height: '100%', parent: [location.hostname] });
-    player.addEventListener(Twitch.Player.PLAYING, () => { if (!synced) { const t = player.getCurrentTime(); if (Math.abs(t - want) > 20) player.seek(want); synced = true; } });
+    player.addEventListener(Twitch.Player.PLAYING, () => { playing = true; if (!synced) { const t = player.getCurrentTime(); if (Math.abs(t - want) > 20) { player.seek(want); seekLock = Date.now() + 5000; } else synced = true; } });
+    player.addEventListener(Twitch.Player.PAUSE, () => { playing = false; });
   }
   tick = setInterval(() => {
-    const t = now(); if (t == null || !synced) return;
+    const e = cur.episodes[idx];
+    const t = now(); if (t == null) return;
+    if (!synced) {  // erst speichern, wenn der Player wirklich an der gemerkten Stelle ist
+      if (Math.abs(t - want) < 20) synced = true;
+      else if (Date.now() > seekLock && playing) { try { kind === 'yt' ? player.seekTo(want, true) : player.seek(want); } catch {} seekLock = Date.now() + 5000; }
+      return;
+    }
+    // Hängt fest (läuft, aber Zeit bewegt sich nicht) → nach 20 s Player neu aufbauen
+    if (playing && Math.abs(t - lastT) < 0.5) { if (!stuckSince) stuckSince = Date.now(); else if (Date.now() - stuckSince > 20000) { stuckSince = 0; rebuild('Hing fest – neu geladen'); return; } }
+    else stuckSince = 0;
+    lastT = t;
     const r = t - (e.start || 0);
     if (Date.now() - lastSave > 4000) { save(cur, e, r); lastSave = Date.now(); }
     if (e.end && t >= e.end) { save(cur, e, len(e)); try { player.pause(); } catch {} clearInterval(tick); toast('Fertig! 🎉'); renderEps(); }
   }, 1000);
 }
+function rebuild(msg) {
+  if (!cur) return; const e = cur.episodes[idx]; const t = now();
+  if (synced && t != null && t > 5) save(cur, e, t - (e.start || 0));
+  playEp(idx, true); if (msg) toast(msg);
+}
 function nextAuto() {
-  if (idx < cur.episodes.length - 1) { toast('Nächste Folge …'); setTimeout(() => playEp(idx + 1, true), 1200); }
+  if (idx < cur.episodes.length - 1) { toast('Nächste Folge …'); setTimeout(() => playEp(idx + 1, true, true), 1200); }
   else { toast('Projekt fertig! 🎉'); renderEps(); }
 }
 function jump(d) { const t = now(); if (t == null) return; const x = Math.max(0, t + d); try { kind === 'yt' ? player.seekTo(x, true) : player.seek(x); } catch {} }
-document.addEventListener('visibilitychange', () => { if (document.hidden && player && cur && synced) { const e = cur.episodes[idx], t = now(); if (t != null) save(cur, e, t - (e.start || 0)); } });
+document.addEventListener('visibilitychange', () => {
+  if (!player || !cur || $('#series').classList.contains('hidden')) return;
+  if (document.hidden) { hiddenAt = Date.now(); if (synced) { const e = cur.episodes[idx], t = now(); if (t != null && t > 5) save(cur, e, t - (e.start || 0)); } return; }
+  // Zurück in der App: nach dem Wegwischen ist der Player oft kaputt (schwarz / Twitch-Fehler #3000) → prüfen und neu aufbauen
+  const away = Date.now() - hiddenAt;
+  setTimeout(() => {
+    const e = cur.episodes[idx], t = now(), saved = (e.start || 0) + watched(cur, e);
+    const broken = t == null || (t < 3 && saved > 60) || (kind === 'tw' && away > 30000);
+    if (broken) rebuild();
+  }, 2500);
+});
+$('#reload').onclick = () => rebuild('Neu geladen');
 load();
