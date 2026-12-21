@@ -184,4 +184,18 @@ $('#speed').onclick = () => {
   const r = [1, 1.25, 1.5, 2]; let i = (r.indexOf(store.get('rate', 1)) + 1) % r.length;
   store.set('rate', r[i]); try { player.setPlaybackRate(r[i]); } catch {} $('#speed').textContent = r[i] + '×';
 };
+// Gedrückt halten = doppelte Geschwindigkeit (wie bei YouTube); geht nur bei YouTube-Videos
+(() => {
+  const b = $('#hold'); let on = false;
+  const start = (ev) => {
+    ev.preventDefault();
+    if (kind !== 'yt' || !player || !player.setPlaybackRate) { toast('2× geht nur bei YouTube – Twitch erlaubt das nicht'); return; }
+    on = true; b.classList.add('on'); try { player.setPlaybackRate(2); } catch {}
+  };
+  const stop = () => { if (!on) return; on = false; b.classList.remove('on'); try { player.setPlaybackRate(store.get('rate', 1)); } catch {} };
+  b.addEventListener('touchstart', start, { passive: false });
+  b.addEventListener('mousedown', start);
+  ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach((n) => b.addEventListener(n, stop));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+})();
 load();
