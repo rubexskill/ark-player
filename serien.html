@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0e0e10">
+<title>Mediathek</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="home" class="view">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Projekte am Stück</div>
+        <h1>Mediathek</h1>
+      </div>
+      <a class="icon-btn tab-link" href="./" aria-label="Zur ARK Villa">🦖</a>
+    </header>
+    <div id="continue"></div>
+    <h2 class="section">Alle Projekte</h2>
+    <div id="list"></div>
+  </section>
+
+  <section id="series" class="view hidden">
+    <header class="bar">
+      <button class="icon-btn" id="back" aria-label="Zurück">‹</button>
+      <div class="bar-title"><div id="s-title"></div><div class="sub" id="s-sub"></div></div>
+    </header>
+    <div class="player-wrap"><div id="player"></div></div>
+    <div class="ep-now" id="ep-now"></div>
+    <div class="controls">
+      <button class="ctl" id="prev">‹ Folge</button>
+      <button class="ctl" data-jump="-10">−10 s</button>
+      <button class="ctl" data-jump="10">+10 s</button>
+      <button class="ctl" id="next">Folge ›</button>
+    </div>
+    <p class="sub" id="s-note"></p>
+    <h2 class="section">Folgen</h2>
+    <div id="eps"></div>
+    <div class="toast hidden" id="toast"></div>
+  </section>
+</div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<script src="serien.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});</script>
+</body>
+</html>

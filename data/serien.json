@@ -1,0 +1,476 @@
+{
+ "series": [
+  {
+   "key": "carrot2",
+   "title": "Carrot Planet – Teil 2",
+   "sub": "Trymacs · Twitch-Stream 19.12.",
+   "type": "twitch",
+   "episodes": [
+    {
+     "id": "2963203379",
+     "title": "Carrot Planet Teil 2 (Stream 19.12.)",
+     "start": 10521,
+     "end": 19014,
+     "duration": 8493,
+     "thumb": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/91ec65faf474f01ccbe2_trymacs_319813335013_1797700945//thumb/thumb0-0x0.jpg"
+    }
+   ],
+   "note": "Twitch löscht alte Streams nach etwa 60 Tagen – bis ca. Mitte Februar anschauen."
+  },
+  {
+   "key": "ark-ascended",
+   "title": "ARK Ascended mit Monte, Eli, Willy & Co.",
+   "sub": "Trymacs · Januar 2026",
+   "type": "youtube",
+   "playlist": "PLrSXstIVF5x4w3LGFhgMb6Zz5fqTcIgae",
+   "episodes": [
+    {
+     "id": "xGXwRMdN3Z0",
+     "title": "🤩🔥FETTES ARK Projekt mit Monte, Eli, Willy, Zarbex & GTime! - ARK Survival Ascended",
+     "duration": 1497
+    },
+    {
+     "id": "PR4jh8gOa_Q",
+     "title": "😡😱In HINTERHALT GELOCKT! - ICH HAUE AB...  - ARK Projekt mit ELI, ZARBEX, MONTE & Co. Folge 2",
+     "duration": 1479
+    },
+    {
+     "id": "Uq_BbjdU34I",
+     "title": "🤯😨ALLES verloren & GESTORBEN! - ARK Survival Ascended mit Monte, Eli, Willy, GTime & Zarbex!",
+     "duration": 3203
+    },
+    {
+     "id": "icSqqoavFKI",
+     "title": "🔥UNMÖGLICHE Mission mit Eligella! - QUETZAL gezähmt! | ARK Survival Ascended mit Monte, GTime & Co.!",
+     "duration": 2921
+    },
+    {
+     "id": "IBzhaPPQPoY",
+     "title": "🤬🤯ELI schlägt mich KO und wir FANGEN den YUTYRANNUS | ARK Survival mit Monte, GTime & Co.!",
+     "duration": 2346
+    },
+    {
+     "id": "HOSMj1bFefI",
+     "title": "😱🤯ERSTEN Boss BRUT MUTTER (ALPHA) ERLEGEN! -  ARK Ascended mit Eli, Willy, GTime Zarbex!",
+     "duration": 2000
+    },
+    {
+     "id": "TPp_Sz6vbYk",
+     "title": "🔥🤯ULTRA SELTENEN TINTENFISCH in geilem UNTERWASSERABENTEUER erlegt!! | ARK mit GTime & SummerNik",
+     "duration": 3030
+    },
+    {
+     "id": "EQNBm1WNk3I",
+     "title": "😍🤯Artefakte für alle BOSSE gesammelt! - SCHWERE Eis Höhle! - ARK Ascended mit Eli, GTime & Zarbex",
+     "duration": 2851
+    },
+    {
+     "id": "7qTko6DCoHo",
+     "title": "🥵🔥1. BOSS in ARK BESIEGT!!! - BRUT MUTTER erlegt in ARK Ascended  mit Eli, Monte, GTime & Zarbex",
+     "duration": 1211
+    },
+    {
+     "id": "sPDLNxGgi8k",
+     "title": "🔥🤯ALPHA GORILLA BOSS GEMACHT & WICHTIGSTER BLUEPRINT! | ARK Ascended mit Eli, Monte, GTime & Zarbex",
+     "duration": 1913
+    },
+    {
+     "id": "sKRWOhDm6-s",
+     "title": "😱🔥Ich STERBE im GROßEN ARK FINALE?! - Der LETZTE FIGHT mit ELI, ZARBEX & GTIME! - ARK Ascended!",
+     "duration": 2670
+    }
+   ]
+  },
+  {
+   "key": "ark-evolved",
+   "title": "ARK mit Gtime, Spark, Rewi & Rumathra",
+   "sub": "Trymacs · ARK: Survival Evolved",
+   "type": "youtube",
+   "playlist": "PLrSXstIVF5x5hYEvkD3IaizYJ6lprTbCM",
+   "episodes": [
+    {
+     "id": "lBMh9KNl71g",
+     "title": "🤯🦖ÜBERLEBEN in der Dino-Zeit! | Ark mit Gtime, Spark, Rewi und Rumathra",
+     "duration": 733
+    },
+    {
+     "id": "kYa0rpSIa9c",
+     "title": "Ich ERFÜLLE mir in ARK einen KINDHEITSTRAUM!! 😍🦖 | Ark mit den Jungs Folge 2!",
+     "duration": 1132
+    },
+    {
+     "id": "rar2LgepQWc",
+     "title": "Wir STECKEN Rumathra in den KÄFIG und ZÄHMEN ihn als DINO!! 🤣🦖 | Ark mit den Jungs Folge 3!",
+     "duration": 1190
+    },
+    {
+     "id": "fiw0skOuntI",
+     "title": "Gtime BRINGT uns ALLE UM?! 😳💀 | Ark: Survival Evolded Folge 4!",
+     "duration": 995
+    },
+    {
+     "id": "liQkkSeeDgo",
+     "title": "Wir ZÄHMEN diesen VOGEL und er VERÄNDERT ALLES!! 😳🥵 | Ark: Survival Evolvd Folge 5!",
+     "duration": 1011
+    },
+    {
+     "id": "W4Og42JKF70",
+     "title": "Ich KASTRIERE Rewis OP DINO?! Prank geht schief! 😳🦖 | ARK: Survival Evolved Folge 6!",
+     "duration": 995
+    },
+    {
+     "id": "i6os9hslDUQ",
+     "title": "Ich WERDE Dino-VATER! 😳 Rewis low PRANK! 🤣 | ARK: Survival Evolved Folge 7!",
+     "duration": 1180
+    },
+    {
+     "id": "pHehd2PUSas",
+     "title": "GIGAntischer BUG KILLT unseren GIGA?! 🤬😭 | ARK: Survival Evolved Folge 8!",
+     "duration": 982
+    },
+    {
+     "id": "rH-4RGQ_xzA",
+     "title": "SCHAFFEN wir es DIESES MAL den GIGA zu ZÄHMEN?! 😱🥵 | ARK: Survival Evolved Folge 9!",
+     "duration": 1107
+    },
+    {
+     "id": "Dyj1YiXL6BE",
+     "title": "🦏😂TRYMACS vs URZEIT-NASHORN | ARK: Survival Evolved Folge 10!",
+     "duration": 1158
+    },
+    {
+     "id": "1BV6c6qHpks",
+     "title": "😂🌋Vier Noobs in der LAVA-Höhle! | ARK: Survival Evolved Folge 11!",
+     "duration": 995
+    },
+    {
+     "id": "9Wz8hxVvnsk",
+     "title": "ÜBERLEBEN wir die SCHWERSTE HÖHLE in ARK?! 😳🤬 | ARK: Surival Evolved Folge 12!",
+     "duration": 963
+    },
+    {
+     "id": "omoZfGdWTEU",
+     "title": "Wir VERSUCHEN die SCHWERSTE HÖHLE in ARK erneut!! 😳😰 | ARK: Survival Evolved Folge 13!",
+     "duration": 1135
+    },
+    {
+     "id": "2flPBBhTEaw",
+     "title": "Der LETZTE TRY in der EISHÖHLE sonst QUITTE ich ARK!! 👊🏼😠 | ARK: Survival Evolved Folge 14!",
+     "duration": 814
+    }
+   ]
+  },
+  {
+   "key": "ark-genesis",
+   "title": "ARK: Genesis",
+   "sub": "Trymacs",
+   "type": "youtube",
+   "playlist": "PLrSXstIVF5x5IFKgctdayTIy_KkU-xFWB",
+   "episodes": [
+    {
+     "id": "AzlW-IFUwF8",
+     "title": "IST das überhaupt NOCH ARK?! 😳🤔 | ARK: Genesis Folge 1!",
+     "duration": 867
+    },
+    {
+     "id": "Hs-9TsmQYOs",
+     "title": "Wir haben das \"ALIEN\" total UNTERSCHÄTZT!! 😳🤦🏻‍♂ | ARK: Genesis Folge 2!",
+     "duration": 1110
+    },
+    {
+     "id": "uwbce9CKzzU",
+     "title": "Extremes SURVIVAL FEELING im neuem BIOM! 🥶💀 | ARK: Genesis Folge 3!",
+     "duration": 1046
+    },
+    {
+     "id": "5resxKcnkfs",
+     "title": "So SCHNELL und EFFEKTIV levelt man in ARK?! 😳🤔 | ARK: Genesis Folge 4!",
+     "duration": 1043
+    },
+    {
+     "id": "an6bY6QI24c",
+     "title": "ÜBERLEBEN Spark, Rumathra und Ich ALLEINE im VULKAN Gebiet?! 🔥💀 | ARK: Genesis Folge 5!",
+     "duration": 1117
+    }
+   ]
+  },
+  {
+   "key": "grounded-solo",
+   "title": "Grounded (Solo-Projekt)",
+   "sub": "Varietytime",
+   "type": "youtube",
+   "playlist": "PLGEoaSh3znqCcHM6gDfhaJWDIgcolWtjk",
+   "episodes": [
+    {
+     "id": "aDo418wNuK4",
+     "title": "I'M SO HYPED FOR THIS GAME! | Grounded German Episode 1",
+     "duration": 6095
+    },
+    {
+     "id": "_WEenROH9UI",
+     "title": "I'm GOING NUTS building my BASE! | Grounded German Episode 2",
+     "duration": 6862
+    },
+    {
+     "id": "hBQxPsqGafE",
+     "title": "This is going to be MY DREAM BASE! | Grounded English Episode 3",
+     "duration": 7193
+    },
+    {
+     "id": "K4ahcSLTeMY",
+     "title": "Die STORY GEHT WEITER! | Grounded Deutsch Folge 4",
+     "duration": 7220
+    },
+    {
+     "id": "kzASnJ88ynU",
+     "title": "DAMIT BESIEGE ich die WOLFSSPINNE EASY! | Grounded Deutsch Folge 5",
+     "duration": 7194
+    },
+    {
+     "id": "TWySIZuyvPc",
+     "title": "The FIRST LAB is DONE! | Grounded German Episode 6",
+     "duration": 7184
+    },
+    {
+     "id": "nNSjnZ9uXDU",
+     "title": "Ich MACHE DEN TEICH! | Grounded Deutsch Folge 7",
+     "duration": 6089
+    },
+    {
+     "id": "9yPbxzjoXIw",
+     "title": "The treehouse is being expanded! | Grounded German Episode 8",
+     "duration": 7168
+    },
+    {
+     "id": "K_KvRc2R_vw",
+     "title": "IHHH! Die SEHEN so EKLIG AUS! | Grounded Deutsch Folge 9",
+     "duration": 7201
+    },
+    {
+     "id": "MkRXQGLzyQ4",
+     "title": "WTF! WHERE AM I?! | Grounded English Episode 10",
+     "duration": 7167
+    },
+    {
+     "id": "_uq98Kfsblw",
+     "title": "INFIZIERTER MARIENKÄFER BOSS! Kein PROBLEM! | Grounded Deutsch Folge 11",
+     "duration": 4504
+    },
+    {
+     "id": "GO4N8CCLCrw",
+     "title": "DER GRILL! JETZT GEHT es RICHTIG LOS! | Grounded Deutsch Folge 12",
+     "duration": 4473
+    },
+    {
+     "id": "TMVOwfXt4yQ",
+     "title": "HEADING TO THE SANDBOX! | Grounded German Episode 13",
+     "duration": 7186
+    },
+    {
+     "id": "odXOlpDi5tk",
+     "title": "Der NÄCHSTE BOSS wird BESIEGT! | Grounded Deutsch Folge 14",
+     "duration": 4042
+    },
+    {
+     "id": "XDYqllls7bg",
+     "title": "BASE IS MAKING HUGE PROGRESS! | Grounded German Episode 15",
+     "duration": 4382
+    },
+    {
+     "id": "juzTf8Z-lFQ",
+     "title": "MY TREEHOUSE IS ALMOST FINISHED! | Grounded German Episode 16",
+     "duration": 4977
+    },
+    {
+     "id": "BZ47hcLjX-s",
+     "title": "JETZT BEGINNT der SCHWERE TEIL DES SPIELS! | Grounded Deutsch Folge 17",
+     "duration": 7193
+    },
+    {
+     "id": "4s5TMilGgDk",
+     "title": "DIESE WAFFE ist SEHR STARK! | Grounded Deutsch Folge 18",
+     "duration": 7857
+    },
+    {
+     "id": "XmfNIgLDInc",
+     "title": "KAMPF gegen DIE BRUTMUTTER! | Grounded Deutsch Folge 20",
+     "duration": 6676
+    },
+    {
+     "id": "ylZpPbLvcTY",
+     "title": "FIRST FIGHT against the BLACK WIDOW! | Grounded German Episode 21",
+     "duration": 5380
+    },
+    {
+     "id": "Ef3wxsnGgbU",
+     "title": "WIE SOLL ich DAS SCHAFFEN?! | Grounded Deutsch Folge 22",
+     "duration": 5402
+    },
+    {
+     "id": "5Yic-agCQtU",
+     "title": "FIGHT AGAINST THE FINAL BOSS OF GROUNDED! | Grounded German Episode 23",
+     "duration": 5809
+    },
+    {
+     "id": "nofu0jYYpG0",
+     "title": "THIS BOSS won't be EASY! | Grounded English Episode 24",
+     "duration": 4174
+    },
+    {
+     "id": "y_uB2ViOBkM",
+     "title": "Ich BRAUCHE DIESE WAFFE! Sie IST KOMPLETT OP! | Grounded Deutsch Folge 25",
+     "duration": 7198
+    },
+    {
+     "id": "JVkmK88UOww",
+     "title": "JETZT sind DIE WESPEN DRAN! | Grounded Deutsch Folge 26",
+     "duration": 7181
+    },
+    {
+     "id": "sBZQN1AJI5M",
+     "title": "DAMIT habe ich ALLE BOSSE BESIEGT! | Grounded Deutsch Folge 27",
+     "duration": 5104
+    },
+    {
+     "id": "rtEVuToNwU4",
+     "title": "Der BESTE MOLAR SPOTT in ganz GROUNDED! | Grounded Deutsch Folge 28",
+     "duration": 5043
+    },
+    {
+     "id": "cdY_6Ax7jFo",
+     "title": "Bald habe ich ALLE MOLARS! | Grounded Deutsch Folge 29",
+     "duration": 7191
+    },
+    {
+     "id": "nv5SHNtQToI",
+     "title": "I FINALLY HAVE THE HEDGE KEY! | Grounded German Episode 30",
+     "duration": 3834
+    },
+    {
+     "id": "1t6YqO2-qak",
+     "title": "THIS JUMP N RUN! IT'S A HUGE CRASH! | Grounded English Episode 31",
+     "duration": 4043
+    },
+    {
+     "id": "LVgNfSrWds8",
+     "title": "FINALLY! WE BEAT THE GRAND FINALE! | Grounded English Episode 32",
+     "duration": 3873
+    }
+   ]
+  },
+  {
+   "key": "grounded-secondtry",
+   "title": "Grounded",
+   "sub": "SecondTry",
+   "type": "youtube",
+   "playlist": "PLo3zYgcRVV5UNL5ca5vGYpfHHBnWSPS9B",
+   "episodes": [
+    {
+     "id": "L_TVHQxEZgE",
+     "title": "🥳🤩 Die ERSTE BASIS bauen! GROUNDED LET's PLAY | Folge 1",
+     "duration": 1132
+    },
+    {
+     "id": "K76o6y3w1Lg",
+     "title": "😱☠️ Wir STÜRMEN den AMEISENHÜGEL!! Survival Game GROUNDED Lets Play Folge 2",
+     "duration": 1118
+    },
+    {
+     "id": "9fiX2yhzTq0",
+     "title": "😍🤓 Davon HABE ICH IMMER GETRÄUMT! 😍 Riesige NEUE BASE gebaut! Grounded Folge 3",
+     "duration": 1068
+    },
+    {
+     "id": "N0Hsghnkn-g",
+     "title": "🤓🥰 Den BESTEN BAUBLOCK im SPIEL aus Pilzen herstellen! 🙂 Grounded Folge 4",
+     "duration": 1041
+    },
+    {
+     "id": "-FCZ718IFC4",
+     "title": "😍🥳 Neue TANK RÜSTUNG und AUSBAU der BASIS! 🤓Grounded Folge 5",
+     "duration": 1102
+    },
+    {
+     "id": "PAqSexF122Q",
+     "title": "🤯😍 Spannender BOSSKAMPF & ERKUNDUNG des HECKENLABORS! Grounded Folge 6",
+     "duration": 1047
+    },
+    {
+     "id": "F0Q2DjssAd4",
+     "title": "🤓💪🏻 BESSER VERTEIDIGEN mit UPGRADES für unsere WAFFEN!😍 Grounded Folge 7",
+     "duration": 979
+    },
+    {
+     "id": "6XgfHkYBc4Q",
+     "title": "😱🤯 IMPOSSIBLE BOSS FIGHT!! CAN WE WIN IT THIS TIME?! Grounded Episode 8",
+     "duration": 3835
+    },
+    {
+     "id": "qxrUT5pKEdE",
+     "title": "🤯😳 SECRET UNDERWATER LAB found!! Grounded Episode 9",
+     "duration": 4289
+    },
+    {
+     "id": "cO4i_W7Jwd8",
+     "title": "😍🤓 KRASSESTER SNIPER auch in Grounded! HECKENSCHÜTZEN Mutation freigeschaltet! Folge 10",
+     "duration": 5203
+    },
+    {
+     "id": "qyRj3kjm6_g",
+     "title": "🤯😱 Im GAS-GEBIET will uns ALLES UMBRINGEN?! Grounded Folge 11",
+     "duration": 877
+    },
+    {
+     "id": "Qr2SLVe7Zzw",
+     "title": "😍🤓 UNENDLICH ESSEN im AMEISENBAU?! RÜSSELKÄFER FARM wird ANGEGRIFFEN! Grounded Folge 12",
+     "duration": 955
+    },
+    {
+     "id": "F1kfs5txkkc",
+     "title": "🥰🤩 GEILER LOOT im BAU der AMEISENLÖWEN?! Grounded Folge 13",
+     "duration": 3917
+    },
+    {
+     "id": "IP2B9jID0_A",
+     "title": "😍💫Becoming the BEST MAGE of ALL TIME?! Grounded Episode 14",
+     "duration": 6030
+    },
+    {
+     "id": "H7nAtbu98wo",
+     "title": "😅🤣 Sie VERBIETEN mir meinen ZAUBERSTAB?! 🤣 Grounded Folge 15",
+     "duration": 936
+    },
+    {
+     "id": "mLnQCCTqfF0",
+     "title": "🤯🤓 6-SECOND STUN, AOE DMG & POISON?! Absolutely INSANE! Grounded Episode 16",
+     "duration": 3812
+    },
+    {
+     "id": "QK3idjvSsP4",
+     "title": "💪🏻⭐ HERAUSFORDERUNGEN FARMEN!! (Turbo MIX.R) | Grounded Folge 17",
+     "duration": 1051
+    },
+    {
+     "id": "tFRTqldqCLw",
+     "title": "☠️😱 ZU HEFTIG?! Die HÖHLE unter der Hütte HATS IN SICH! | Grounded Folge 18",
+     "duration": 10637
+    },
+    {
+     "id": "YtJM-T0R8u4",
+     "title": "☠️🤯 Heftige MECHANICS gefordert! KAMPF vs. den DIREKTOR | Grounded Folge 19",
+     "duration": 8645
+    },
+    {
+     "id": "onALiQ5myFA",
+     "title": "🤩💪🏻 EIGENE FESTUNG als AUßENPOSTEN im Garten?! 😊 Grounded Folge 20",
+     "duration": 9868
+    },
+    {
+     "id": "hcAgm4h14VM",
+     "title": "🤯💪🏻 DURCHGESPIELT?! EPISCHE letzte MISSION | Grounded Folge 21",
+     "duration": 5572
+    }
+   ]
+  }
+ ]
+}
