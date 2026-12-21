@@ -120,11 +120,12 @@ function playEp(i, auto, keep) {
     const t = now(); if (t == null) return;
     if (!synced) {  // erst speichern, wenn der Player wirklich an der gemerkten Stelle ist
       if (Math.abs(t - want) < 20) synced = true;
-      else if (Date.now() > seekLock && playing) { try { kind === 'yt' ? player.seekTo(want, true) : player.seek(want); } catch {} seekLock = Date.now() + 5000; }
+      else if (kind === 'tw' && Date.now() > seekLock && playing) { try { kind === 'yt' ? player.seekTo(want, true) : player.seek(want); } catch {} seekLock = Date.now() + 5000; }
       return;
     }
     // Hängt fest (läuft, aber Zeit bewegt sich nicht) → nach 20 s Player neu aufbauen
-    if (playing && Math.abs(t - lastT) < 0.5) { if (!stuckSince) stuckSince = Date.now(); else if (Date.now() - stuckSince > 20000) { stuckSince = 0; rebuild('Hing fest – neu geladen'); return; } }
+    // Nur bei Twitch: bei YouTube steht die Zeit während Werbung still – Neu-Laden würde nur neue Werbung auslösen
+    if (kind === 'tw' && playing && Math.abs(t - lastT) < 0.5) { if (!stuckSince) stuckSince = Date.now(); else if (Date.now() - stuckSince > 20000) { stuckSince = 0; rebuild('Hing fest – neu geladen'); return; } }
     else stuckSince = 0;
     lastT = t;
     const r = t - (e.start || 0);
@@ -149,7 +150,7 @@ document.addEventListener('visibilitychange', () => {
   const away = Date.now() - hiddenAt;
   setTimeout(() => {
     const e = cur.episodes[idx], t = now(), saved = (e.start || 0) + watched(cur, e);
-    const broken = t == null || (t < 3 && saved > 60) || (kind === 'tw' && away > 30000);
+    const broken = kind === 'tw' ? (t == null || (t < 3 && saved > 60) || away > 30000) : (t == null);
     if (broken) rebuild();
   }, 2500);
 });
