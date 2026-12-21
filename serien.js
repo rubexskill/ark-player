@@ -81,6 +81,36 @@ function renderEps() {
   });
   const e = cur.episodes[idx]; const rest = cur.episodes.reduce((a, x) => a + (done(cur, x) ? 0 : len(x) - watched(cur, x)), 0);
   $('#ep-now').textContent = `Folge ${idx + 1} von ${cur.episodes.length}: ${e.title}`; $('#s-rest').textContent = `Noch ${hm(rest)} bis zum Ende des Projekts`;
+  renderChapters();
+}
+function renderChapters() {
+  const e = cur.episodes[idx], ch = e.chapters || [], box = $('#chapters'); box.innerHTML = '';
+  $('#ch-head').classList.toggle('hidden', ch.length < 2);
+  if (ch.length < 2) return;
+  ch.forEach((c, i) => {
+    const b = document.createElement('button'); b.className = 'm-row'; b.dataset.ch = i;
+    b.innerHTML = `<span class="m-t">${fmt(c.t)}</span><span>${esc(c.title)}</span>`; box.appendChild(b);
+  });
+}
+function markChapter(t) {
+  const ch = cur.episodes[idx].chapters || []; if (ch.length < 2) return;
+  let k = 0; ch.forEach((c, i) => { if (t >= c.t) k = i; });
+  document.querySelectorAll('#chapters .m-row').forEach((r, i) => r.classList.toggle('cur', i === k));
+}
+document.addEventListener('click', (ev) => {
+  const c = ev.target.closest('[data-ch]'); if (!c || !player) return;
+  const x = cur.episodes[idx].chapters[+c.dataset.ch].t; try { kind === 'yt' ? player.seekTo(x, true) : player.seek(x); } catch {}
+});
+// Schlaf-Timer: nach X Minuten oder am Ende der Folge anhalten
+let sleepMode = 0, sleepUntil = 0; const SLEEP = [0, 15, 30, 60, -1];
+$('#sleep').onclick = () => {
+  sleepMode = (sleepMode + 1) % SLEEP.length; const m = SLEEP[sleepMode];
+  sleepUntil = m > 0 ? Date.now() + m * 60000 : 0;
+  $('#sleep').textContent = m === 0 ? '🌙 Aus' : m < 0 ? '🌙 Folgenende' : `🌙 ${m} Min`;
+  toast(m === 0 ? 'Schlaf-Timer aus' : m < 0 ? 'Stoppt am Ende dieser Folge' : `Stoppt in ${m} Minuten`);
+};
+function sleepCheck() {
+  if (sleepUntil && Date.now() >= sleepUntil) { sleepUntil = 0; sleepMode = 0; $('#sleep').textContent = '🌙 Aus'; try { player.pauseVideo ? player.pauseVideo() : player.pause(); } catch {} toast('Gute Nacht 🌙'); }
 }
 function stopPlayer() {
   clearInterval(tick); tick = null;
@@ -135,7 +165,7 @@ function playEp(i, auto, keep) {
     if (kind === 'tw' && playing && Math.abs(t - lastT) < 0.5) { if (!stuckSince) stuckSince = Date.now(); else if (Date.now() - stuckSince > 20000) { stuckSince = 0; rebuild('Hing fest – neu geladen'); return; } }
     else stuckSince = 0;
     lastT = t;
-    const r = t - (e.start || 0);
+    const r = t - (e.start || 0); markChapter(t); sleepCheck();
     if (Date.now() - lastSave > 4000) { save(cur, e, r); lastSave = Date.now(); }
     if (e.end && t >= e.end) { save(cur, e, len(e)); try { player.pause(); } catch {} clearInterval(tick); toast('Fertig! 🎉'); renderEps(); }
   }, 1000);
@@ -146,6 +176,7 @@ function rebuild(msg) {
   playEp(idx, true); if (msg) toast(msg);
 }
 function nextAuto() {
+  if (SLEEP[sleepMode] < 0) { sleepMode = 0; $('#sleep').textContent = '🌙 Aus'; toast('Folge zu Ende – gute Nacht 🌙'); renderEps(); return; }
   if (idx < cur.episodes.length - 1) { toast('Nächste Folge …'); setTimeout(() => playEp(idx + 1, true, true), 1200); }
   else { toast('Projekt fertig! 🎉'); renderEps(); }
 }

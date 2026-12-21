@@ -32,4 +32,5 @@ for s in data['series']:
             e['chapters'] = [{'t': int(c['start_time']), 'title': c.get('title') or ''} for c in (i.get('chapters') or [])]
         except Exception as ex:
             print('Kapitel-Fehler', e['id'], str(ex)[:200], file=sys.stderr)
+            budget = 0  # YouTube blockt Einzelabfragen vom Server → diesen Lauf nicht weiter versuchen
 F.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
