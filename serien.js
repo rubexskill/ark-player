@@ -6,7 +6,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('med:' + k, JSON.stringify(v)); } catch {} },
 };
 let S = [], cur = null, idx = 0, player = null, kind = '', tick = null, want = 0, synced = false, lastSave = 0;
-let seekLock = 0, lastT = 0, stuckSince = 0, hiddenAt = 0, playing = false;
+let seekLock = 0, lastT = 0, stuckSince = 0, hiddenAt = 0, playing = false, adv = 0, seekTried = false, syncSince = 0;
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const hm = (s) => { const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60; return h ? `${h} Std ${m} Min` : `${m} Min`; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), 2200); }
@@ -66,6 +66,7 @@ function openSeries(key) {
   $('#home').classList.add('hidden'); $('#series').classList.remove('hidden');
   $('#s-title').textContent = cur.title; $('#s-sub').textContent = cur.sub; $('#s-note').textContent = cur.note || '';
   history.replaceState(null, '', 'serien.html?s=' + key); store.set('lastSeries', key);
+  $('#speed').textContent = store.get('rate', 1) + '×';
   playEp(curIdx(cur), false);
 }
 function renderEps() {
@@ -78,7 +79,8 @@ function renderEps() {
       ${w > 60 && !d ? `<div class="prog"><i style="width:${Math.round(100 * w / (len(e) || 1))}%"></i></div>` : ''}</div>`;
     box.appendChild(b);
   });
-  const e = cur.episodes[idx]; $('#ep-now').textContent = `Folge ${idx + 1} von ${cur.episodes.length}: ${e.title}`;
+  const e = cur.episodes[idx]; const rest = cur.episodes.reduce((a, x) => a + (done(cur, x) ? 0 : len(x) - watched(cur, x)), 0);
+  $('#ep-now').textContent = `Folge ${idx + 1} von ${cur.episodes.length}: ${e.title}`; $('#s-rest').textContent = `Noch ${hm(rest)} bis zum Ende des Projekts`;
 }
 function stopPlayer() {
   clearInterval(tick); tick = null;
@@ -91,20 +93,21 @@ function playEp(i, auto, keep) {
   const e = cur.episodes[i]; let rel = done(cur, e) ? 0 : watched(cur, e); if (rel > len(e) - 30) rel = 0;
   // Gleicher YouTube-Player weiter benutzen (iPhone erlaubt Autoplay sonst nicht)
   if (keep && kind === 'yt' && player && player.loadVideoById && cur.type === 'youtube') {
-    idx = i; renderEps(); want = rel; synced = want < 5; seekLock = Date.now() + 4000; lastT = 0; stuckSince = 0; playing = false;
+    idx = i; renderEps(); want = rel; synced = want < 5; seekLock = Date.now() + 4000; lastT = 0; stuckSince = 0; playing = false; adv = 0; seekTried = false; syncSince = Date.now();
     try { player.loadVideoById({ videoId: e.id, startSeconds: Math.floor(want) }); return; } catch {}
   }
   stopPlayer(); idx = i; renderEps();
-  want = (e.start || 0) + rel; synced = want < 5; seekLock = Date.now() + 4000; lastT = 0; stuckSince = 0;
+  want = (e.start || 0) + rel; synced = want < 5; seekLock = Date.now() + 4000; lastT = 0; stuckSince = 0; adv = 0; seekTried = false; syncSince = Date.now(); playing = false;
   const div = document.createElement('div'); div.id = 'pl'; $('#player').appendChild(div);
   if (cur.type === 'youtube') {
     kind = 'yt';
     const make = () => {
       player = new YT.Player('pl', { width: '100%', height: '100%', videoId: e.id,
+        host: 'https://www.youtube-nocookie.com',
         playerVars: { start: Math.floor(want), playsinline: 1, rel: 0, autoplay: auto ? 1 : 0 },
         events: { onStateChange: (ev) => {
           playing = ev.data === YT.PlayerState.PLAYING;
-          if (playing && !synced) { const t = player.getCurrentTime(); if (Math.abs(t - want) > 20) { player.seekTo(want, true); seekLock = Date.now() + 4000; } else synced = true; }
+          if (playing) { const rt = store.get('rate', 1); try { if (player.getPlaybackRate() !== rt) player.setPlaybackRate(rt); } catch {} }
           if (ev.data === YT.PlayerState.ENDED) { const ce = cur.episodes[idx]; save(cur, ce, len(ce)); nextAuto(); }
         } } });
     };
@@ -119,8 +122,12 @@ function playEp(i, auto, keep) {
     const e = cur.episodes[idx];
     const t = now(); if (t == null) return;
     if (!synced) {  // erst speichern, wenn der Player wirklich an der gemerkten Stelle ist
+      adv = (playing && t > lastT + 0.5) ? adv + 1 : 0; lastT = t;
       if (Math.abs(t - want) < 20) synced = true;
-      else if (kind === 'tw' && Date.now() > seekLock && playing) { try { kind === 'yt' ? player.seekTo(want, true) : player.seek(want); } catch {} seekLock = Date.now() + 5000; }
+      else if (kind === 'tw' && Date.now() > seekLock && playing) { try { player.seek(want); } catch {} seekLock = Date.now() + 5000; }
+      // YouTube: Startzeit wurde ignoriert → erst springen, wenn das echte Video läuft (nicht während Werbung), und nur einmal
+      else if (kind === 'yt' && adv >= 4 && !seekTried) { seekTried = true; try { player.seekTo(want, true); } catch {} }
+      else if (Date.now() - syncSince > 90000) synced = true;  // nie endlos festhängen
       return;
     }
     // Hängt fest (läuft, aber Zeit bewegt sich nicht) → nach 20 s Player neu aufbauen
@@ -155,4 +162,26 @@ document.addEventListener('visibilitychange', () => {
   }, 2500);
 });
 $('#reload').onclick = () => rebuild('Neu geladen');
+$('#open-yt').onclick = () => {
+  const e = cur.episodes[idx], t = now(); const rel = Math.floor(t != null && synced ? t - (e.start || 0) : watched(cur, e));
+  if (synced && t != null) save(cur, e, rel);
+  const url = cur.type === 'youtube' ? `https://youtu.be/${e.id}?t=${rel}` : `https://www.twitch.tv/videos/${e.id}?t=${Math.floor((e.start || 0) + rel)}s`;
+  try { player.pauseVideo ? player.pauseVideo() : player.pause(); } catch {}
+  window.open(url, '_blank');
+};
+$('#time-set').onclick = () => {
+  const e = cur.episodes[idx]; const v = prompt('Ab welcher Zeit in dieser Folge? (z. B. 12:30 oder 1:05:00)', fmt(watched(cur, e)));
+  if (v == null) return; const p = String(v).trim().split(':').map(Number); if (!p.length || p.some(isNaN)) return toast('Zeit nicht erkannt');
+  const x = p.reduce((a, b) => a * 60 + b, 0); store.set('p:' + pkey(cur, e), x); store.set('d:' + pkey(cur, e), false); playEp(idx, true);
+};
+$('#mark').onclick = () => {
+  const e = cur.episodes[idx], d = done(cur, e);
+  store.set('d:' + pkey(cur, e), !d); if (d) store.set('p:' + pkey(cur, e), 0);
+  toast(d ? 'Als ungesehen markiert' : 'Als gesehen markiert ✓'); renderEps();
+};
+$('#speed').onclick = () => {
+  if (kind !== 'yt' || !player.setPlaybackRate) return toast('Tempo geht nur bei YouTube');
+  const r = [1, 1.25, 1.5, 2]; let i = (r.indexOf(store.get('rate', 1)) + 1) % r.length;
+  store.set('rate', r[i]); try { player.setPlaybackRate(r[i]); } catch {} $('#speed').textContent = r[i] + '×';
+};
 load();
