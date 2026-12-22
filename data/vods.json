@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1797908876,
+ "updated": 1797971232,
  "vods": [
   {
    "id": "2946334780",
@@ -374,6 +374,24 @@
     {
      "start": 0,
      "end": 22149,
+     "game": "Just Chatting"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2965996567",
+   "title": "React auf geile Videos! Später Carrot Planet !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-22 20:27",
+   "date": "20261222",
+   "timestamp": 1797962072,
+   "duration": 9148,
+   "live": true,
+   "thumbnail": null,
+   "segments": [
+    {
+     "start": 0,
+     "end": 9148,
      "game": "Just Chatting"
     }
    ],
