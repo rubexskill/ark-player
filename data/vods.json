@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1797886496,
+ "updated": 1797908876,
  "vods": [
   {
    "id": "2946334780",
@@ -364,16 +364,16 @@
   },
   {
    "id": "2965048148",
-   "title": "5.000€ Opening Jagd nach dem RGB Mew! Danach schenke ich meinem Mods Alles! Später Carrot Planet !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-21 20:54",
+   "title": "5.000€ Opening Jagd nach dem RGB Mew! Danach schenke ich meinem Mods Alles! Später Carrot Planet !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
    "date": "20261221",
    "timestamp": 1797873157,
-   "duration": 13328,
-   "live": true,
-   "thumbnail": null,
+   "duration": 22149,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/90ff0f50ec02119ac096_trymacs_319706693991_1797873152//thumb/thumb0-0x0.jpg",
    "segments": [
     {
      "start": 0,
-     "end": 13328,
+     "end": 22149,
      "game": "Just Chatting"
     }
    ],
