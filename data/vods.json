@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1797995841,
+ "updated": 1798052451,
  "vods": [
   {
    "id": "2946334780",
@@ -408,6 +408,24 @@
      "start": 11054,
      "end": 16497,
      "game": "Carrot Planet"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2966942809",
+   "title": "Ultra geiles random Opening!! 7 Jahre alten Schatz öffnen! (Heute 5.000€ wert!) !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-23 19:00",
+   "date": "20261223",
+   "timestamp": 1798050007,
+   "duration": 2432,
+   "live": true,
+   "thumbnail": null,
+   "segments": [
+    {
+     "start": 0,
+     "end": 2432,
+     "game": "Just Chatting"
     }
    ],
    "ark": [],
