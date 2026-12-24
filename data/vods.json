@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798052451,
+ "updated": 1798071880,
  "vods": [
   {
    "id": "2946334780",
@@ -415,16 +415,16 @@
   },
   {
    "id": "2966942809",
-   "title": "Ultra geiles random Opening!! 7 Jahre alten Schatz öffnen! (Heute 5.000€ wert!) !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-23 19:00",
+   "title": "Ultra geiles random Opening!! 7 Jahre alten Schatz öffnen! (Heute 5.000€ wert!) !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
    "date": "20261223",
    "timestamp": 1798050007,
-   "duration": 2432,
-   "live": true,
-   "thumbnail": null,
+   "duration": 17108,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/df602faf0280958f8e7f_trymacs_319871635301_1798050002//thumb/thumb0-0x0.jpg",
    "segments": [
     {
      "start": 0,
-     "end": 2432,
+     "end": 17108,
      "game": "Just Chatting"
     }
    ],
