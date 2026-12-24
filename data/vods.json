@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798071880,
+ "updated": 1798132660,
  "vods": [
   {
    "id": "2946334780",
@@ -426,6 +426,24 @@
      "start": 0,
      "end": 17108,
      "game": "Just Chatting"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2967632702",
+   "title": "Fröhiche Weihnachten! Random Squads ne Freude machen! !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
+   "date": "20261224",
+   "timestamp": 1798115938,
+   "duration": 7417,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/ebc3732af17ded5896f3_trymacs_319927247078_1798115932//thumb/thumb0-0x0.jpg",
+   "segments": [
+    {
+     "start": 0,
+     "end": 7417,
+     "game": "Fortnite"
     }
    ],
    "ark": [],
