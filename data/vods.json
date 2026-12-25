@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798210338,
+ "updated": 1798231308,
  "vods": [
   {
    "id": "2946334780",
@@ -451,12 +451,12 @@
   },
   {
    "id": "2968377562",
-   "title": "Ich zeige den Jungs die Magie der Incremental Games! Fake Pokemon Schlachtbetrieb! !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-25 14:52",
+   "title": "Ich zeige den Jungs die Magie der Incremental Games! Fake Pokemon Schlachtbetrieb! !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
    "date": "20261225",
    "timestamp": 1798198386,
-   "duration": 11945,
-   "live": true,
-   "thumbnail": null,
+   "duration": 12322,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/aef5a76b7ec5e4bdd7a7_trymacs_319938186982_1798198380//thumb/thumb0-0x0.jpg",
    "segments": [
     {
      "start": 0,
@@ -465,7 +465,7 @@
     },
     {
      "start": 3465,
-     "end": 11945,
+     "end": 12322,
      "game": "SCRAPSCRAP"
     }
    ],
