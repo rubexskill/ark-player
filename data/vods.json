@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798377742,
+ "updated": 1798397620,
  "vods": [
   {
    "id": "2946334780",
@@ -474,17 +474,27 @@
   },
   {
    "id": "2970212599",
-   "title": "Neue tolle Incremental Games! Danach XXL Prismatic Opening Jagd nach dem God Pack! !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-27 13:22",
+   "title": "Neue tolle Incremental Games! Danach XXL Prismatic Opening Jagd nach dem God Pack! !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-27 18:53",
    "date": "20261227",
    "timestamp": 1798377132,
-   "duration": 601,
+   "duration": 20480,
    "live": true,
    "thumbnail": null,
    "segments": [
     {
      "start": 0,
-     "end": 601,
+     "end": 4151,
      "game": "SCRAPSCRAP"
+    },
+    {
+     "start": 4151,
+     "end": 18158,
+     "game": "Can 'Em All"
+    },
+    {
+     "start": 18158,
+     "end": 20480,
+     "game": "Just Chatting"
     }
    ],
    "ark": [],
