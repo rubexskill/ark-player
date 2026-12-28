@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798415841,
+ "updated": 1798484670,
  "vods": [
   {
    "id": "2946334780",
@@ -495,6 +495,34 @@
      "start": 18158,
      "end": 26036,
      "game": "Just Chatting"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2971309714",
+   "title": "10 Siege am Stück für geilen Skin! Mit Vadeal, Noreax und Dimeax! Danach Can Em All durchspielen !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-28 19:04",
+   "date": "20261228",
+   "timestamp": 1798477259,
+   "duration": 7401,
+   "live": true,
+   "thumbnail": null,
+   "segments": [
+    {
+     "start": 0,
+     "end": 532,
+     "game": "Just Chatting"
+    },
+    {
+     "start": 532,
+     "end": 541,
+     "game": "EA Sports Fight Night"
+    },
+    {
+     "start": 541,
+     "end": 7401,
+     "game": "Fortnite"
     }
    ],
    "ark": [],
