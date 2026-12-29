@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798513158,
+ "updated": 1798578872,
  "vods": [
   {
    "id": "2946334780",
@@ -533,6 +533,29 @@
      "start": 14178,
      "end": 26596,
      "game": "Fire Up the Stadium"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2972249883",
+   "title": "100.000€ Charity Turnier mit 16 Streamern! 2vs2 Clash Royale!   !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-29 21:14",
+   "date": "20261229",
+   "timestamp": 1798561904,
+   "duration": 16962,
+   "live": true,
+   "thumbnail": null,
+   "segments": [
+    {
+     "start": 0,
+     "end": 2489,
+     "game": "Special Events"
+    },
+    {
+     "start": 2489,
+     "end": 16962,
+     "game": "Clash Royale"
     }
    ],
    "ark": [],
