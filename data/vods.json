@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798484670,
+ "updated": 1798513158,
  "vods": [
   {
    "id": "2946334780",
@@ -502,12 +502,12 @@
   },
   {
    "id": "2971309714",
-   "title": "10 Siege am Stück für geilen Skin! Mit Vadeal, Noreax und Dimeax! Danach Can Em All durchspielen !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-28 19:04",
+   "title": "10 Siege am Stück für geilen Skin! Mit Vadeal, Noreax und Dimeax! Danach Can Em All durchspielen !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
    "date": "20261228",
    "timestamp": 1798477259,
-   "duration": 7401,
-   "live": true,
-   "thumbnail": null,
+   "duration": 26596,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/f6075b66259b4a2e1100_trymacs_319981287270_1798477254//thumb/thumb0-0x0.jpg",
    "segments": [
     {
      "start": 0,
@@ -521,8 +521,18 @@
     },
     {
      "start": 541,
-     "end": 7401,
+     "end": 9467,
      "game": "Fortnite"
+    },
+    {
+     "start": 9467,
+     "end": 14178,
+     "game": "Can 'Em All"
+    },
+    {
+     "start": 14178,
+     "end": 26596,
+     "game": "Fire Up the Stadium"
     }
    ],
    "ark": [],
