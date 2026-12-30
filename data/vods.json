@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798578872,
+ "updated": 1798602119,
  "vods": [
   {
    "id": "2946334780",
@@ -540,12 +540,12 @@
   },
   {
    "id": "2972249883",
-   "title": "100.000€ Charity Turnier mit 16 Streamern! 2vs2 Clash Royale!   !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-29 21:14",
+   "title": "100.000€ Charity Turnier mit 16 Streamern! 2vs2 Clash Royale!   !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
    "date": "20261229",
    "timestamp": 1798561904,
-   "duration": 16962,
-   "live": true,
-   "thumbnail": null,
+   "duration": 20606,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/b34af7f84476f1a0ffe4_trymacs_319994104166_1798561898//thumb/thumb0-0x0.jpg",
    "segments": [
     {
      "start": 0,
@@ -554,7 +554,7 @@
     },
     {
      "start": 2489,
-     "end": 16962,
+     "end": 20606,
      "game": "Clash Royale"
     }
    ],
