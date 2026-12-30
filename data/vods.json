@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798602119,
+ "updated": 1798664314,
  "vods": [
   {
    "id": "2946334780",
@@ -556,6 +556,34 @@
      "start": 2489,
      "end": 20606,
      "game": "Clash Royale"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2973202226",
+   "title": "Little Shit Farm mit Rumathra! 20 Uhr XXL Opening! Road to Godpack!    !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-30 20:58",
+   "date": "20261230",
+   "timestamp": 1798647599,
+   "duration": 16707,
+   "live": true,
+   "thumbnail": null,
+   "segments": [
+    {
+     "start": 0,
+     "end": 385,
+     "game": "Just Chatting"
+    },
+    {
+     "start": 385,
+     "end": 10061,
+     "game": "Little Shit Farm"
+    },
+    {
+     "start": 10061,
+     "end": 16707,
+     "game": "Just Chatting"
     }
    ],
    "ark": [],
