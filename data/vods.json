@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798689588,
+ "updated": 1798743171,
  "vods": [
   {
    "id": "2946334780",
@@ -584,6 +584,29 @@
      "start": 10061,
      "end": 22818,
      "game": "Just Chatting"
+    }
+   ],
+   "ark": [],
+   "arkSeconds": 0
+  },
+  {
+   "id": "2974055999",
+   "title": "Letzter Stream des Jahres! Little Shit Farm! Super geiles Incremental Game!    !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
+   "date": "20261231",
+   "timestamp": 1798724415,
+   "duration": 10881,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/36a5c4dd3aacfa0bb14c_trymacs_319975110501_1798724409//thumb/thumb0-0x0.jpg",
+   "segments": [
+    {
+     "start": 0,
+     "end": 166,
+     "game": "Just Chatting"
+    },
+    {
+     "start": 166,
+     "end": 10881,
+     "game": "Little Shit Farm"
     }
    ],
    "ark": [],
