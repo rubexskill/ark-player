@@ -1,7 +1,7 @@
 {
  "streamer": "trymacs",
  "game": "ARK",
- "updated": 1798664314,
+ "updated": 1798689588,
  "vods": [
   {
    "id": "2946334780",
@@ -563,12 +563,12 @@
   },
   {
    "id": "2973202226",
-   "title": "Little Shit Farm mit Rumathra! 20 Uhr XXL Opening! Road to Godpack!    !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly 2026-12-30 20:58",
+   "title": "Little Shit Farm mit Rumathra! 20 Uhr XXL Opening! Road to Godpack!    !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly",
    "date": "20261230",
    "timestamp": 1798647599,
-   "duration": 16707,
-   "live": true,
-   "thumbnail": null,
+   "duration": 22818,
+   "live": false,
+   "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d3fi1amfgojobc/26f4984e00ce7ba19756_trymacs_319963739237_1798647593//thumb/thumb0-0x0.jpg",
    "segments": [
     {
      "start": 0,
@@ -582,7 +582,7 @@
     },
     {
      "start": 10061,
-     "end": 16707,
+     "end": 22818,
      "game": "Just Chatting"
     }
    ],
